@@ -55,6 +55,14 @@
 - Yayın paketi: `Dockerfile` (standalone, root olmayan kullanıcı, sağlık kontrolü, açılışta göç), `docker-compose.prod.yml` (PG dışarı kapalı), `deploy/Caddyfile` (HTTPS + .com.tr/www 301), `scripts/backup.sh`, `docs/DEPLOYMENT.md` (Natro DNS).
 - **Doğrulama:** imaj bu ortamda derlendi ve üretim kipinde çalıştırıldı (vekil için geçici Dockerfile kopyası kullanıldı; üretim dosyası değişmedi). Testler 43/43, E2E geçti (TR/EN, lang, CSP, iletişim, mobil taşma dahil).
 
+## Kimlik genişletme (2026-12-02) ✅
+- Ana sayfa: "Yapay zekâ ile geleceği geliştiriyoruz." + açıklama + slogan "Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat."; bölümler: teknolojiler (durumlu), ilk proje kartı, gelecekteki sektörler (keşif), değerler, iletişim.
+- Menü: Ana Sayfa · Teknolojilerimiz · Projelerimiz · Ar-Ge ve İnovasyon · Hakkımızda · İletişim · Platforma Giriş; mobilde JS gerektirmeyen açılır menü; dil düğmesi sayfanın karşılığına gider.
+- Yeni sayfalar (TR/EN): `/teknolojiler`, `/projeler`, `/projeler/insaat-ve-satinalma` (8 modül + durumlar; uygulamaya bağlantı), `/ar-ge`, `/hakkimizda` (misyon, vizyon, değerler, "bugün neredeyiz"), `/iletisim`.
+- Modüler proje kaydı `src/content/projects.ts`; sektörler (tarım, otelcilik, sanayi, lojistik, enerji) "Keşif aşamasında".
+- Misyon/vizyon CLAUDE.md §0.1'e kalıcı eklendi. Mevcut tasarım, renkler ve uygulama kodu korundu.
+- Testler: 49/49 (yeni 6 içerik kuralı testi: TR/EN eşliği, geçersiz durum yok, sahte istatistik yok, sektörler proje değil, dil eşleme). E2E geçti (menüde 5 sayfa gezintisi, proje sayfası, TR→EN karşılık, mobil menü, 6 sayfada taşma kontrolü).
+
 ## Onay bekleyenler
 | İşlem | Belge |
 |---|---|

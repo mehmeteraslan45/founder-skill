@@ -15,6 +15,8 @@
 | D-016 | 2026-12-02 | Alan adları olyerasai.com (ana) + olyerasai.com.tr (301), Natro; kimlik v2: lacivert/siyah/beyaz/elektrik mavisi; slogan "Geleceği Birlikte Kodluyoruz." | Kurucu talimatı | Kesin |
 | D-017 | 2026-12-02 | Kurumsal site `/` (TR) ve `/en`; uygulama ana sayfası `/kiralama`; TR ve EN için ayrı kök yerleşim (doğru `html lang`) | SEO + erişilebilirlik | Kesin |
 | D-018 | 2026-12-02 | Yayın: tek VPS + Docker Compose (uygulama + PG + Caddy otomatik HTTPS) | Düşük maliyet, veri yeri kontrolü, fotoğraf diski kalıcı | Öneri, sunucu onayı bekliyor |
+| D-019 | 2026-12-02 | Kimlik genişletildi: OLYERAS AI = YZ, yazılım, araştırma ve inovasyon girişimi; inşaat/satınalma platformu "ilk proje". Ana mesaj "Yapay zekâ ile geleceği geliştiriyoruz."; slogan "Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat." (önceki slogan emekli); misyon/vizyon CLAUDE.md §0.1 | Kurucu talimatı | Kesin |
+| D-020 | 2026-12-02 | Modüler proje kaydı (`src/content/projects.ts`); sektörler gerçek proje başlayana kadar "Keşif aşamasında"; içerik dürüstlük kuralları testle denetlenir | Ölçeklenebilirlik + dürüstlük | Kesin |
 | D-014 | 2026-12-02 | Fotoğraflar yerel diskte (`UPLOAD_DIR`), SHA-256 adla; canlıda kalıcı disk, büyüyünce nesne deposu | Ücretsiz, bağımlılık yok | Kesin (pilot) |
 | D-015 | 2026-12-02 | 2FA ve deneme sınırı harici servis/kütüphane olmadan (node:crypto + PostgreSQL) | Maliyet sıfır, denetlenebilir; RFC vektörleriyle testli | Kesin |
 | D-013 | 2026-12-02 | Sahibinden tarzı karma model: herkese açık katalog + teklif iste; iletişim bilgisi kabulde açılır; ilan ücreti/doping pilotta yok | Komisyon modelini korur (R-01), arz tarafını görünür kılar | Kesin |

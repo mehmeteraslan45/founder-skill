@@ -1,16 +1,28 @@
-# CLAUDE.md: Proje Anayasası (v1.1, 2026-12-02)
+# CLAUDE.md: Proje Anayasası (v1.2, 2026-12-02)
 
 ## 0. Her oturumun başında
 1. Bu dosyayı ve `olyeras-ai/PROGRESS.md` (özet ilerleme) ile `olyeras-ai/docs/STATUS.md` (ayrıntı) dosyalarını oku.
 2. Diğer belgeleri yalnız ilgili görev gerektirdiğinde aç. Aynı araştırmayı tekrarlama: önce `olyeras-ai/docs/SOURCES.md`.
 3. Oturum sonunda PROGRESS.md'ye kısa kayıt, STATUS.md'ye ayrıntı: tamamlanan, sorunlar, değişiklikler, sonraki adım.
 
+## 0.1 Kimlik, misyon ve vizyon (kalıcı; değiştirmek için kurucu onayı gerekir)
+**OLYERAS AI**, Türkiye merkezli, küresel hedefleri olan bir **yapay zekâ, yazılım, araştırma ve inovasyon girişimidir**. Yalnız bir inşaat/satınalma platformu değildir; inşaat ve satınalma platformu **ilk projesidir**.
+- **Ana mesaj:** Yapay zekâ ile geleceği geliştiriyoruz.
+- **Açıklama:** Gerçek sorunlara akıllı çözümler üretiyor, işleri kolaylaştırıyor ve insanlığa değer katacak teknolojiler geliştiriyoruz.
+- **Kurumsal slogan:** Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat. (EN: Solve. Simplify. Develop. Make a Difference.)
+- **Misyon:** Gerçek sorunlara yapay zekâ ile akıllı, güvenilir ve erişilebilir çözümler üreterek işleri kolaylaştırmak ve insanlığa değer katmak.
+- **Vizyon:** Türkiye'den doğan, dünya ölçeğinde güvenilen; farklı sektörlerde insan odaklı yapay zekâ çözümleri geliştiren bir teknoloji ve inovasyon şirketi olmak.
+- **Değerler:** Çözüm Üret (gerçek sorun tanımlanmadan teknoloji geliştirilmez) · Kolaylaştır (karmaşığı sadeleştir) · Geliştir (ölç, öğren, iyileştir) · Fark Yarat (somut değer).
+- **Dürüstlük kuralı:** Geliştirilmemiş teknoloji veya proje tamamlanmış gibi gösterilmez. Durum etiketleri: Pilot geliştirmede / Geliştiriliyor / Yol haritasında / Keşif aşamasında. Sahte müşteri, referans, logo, istatistik yok (testlerle denetlenir: `tests/site.test.ts`).
+- **Modüler büyüme:** Yeni sektör projeleri (tarım, otelcilik, sanayi, lojistik, enerji ve diğerleri) `src/content/projects.ts` kaydına eklenir; ortak hesap, güvenlik ve YZ altyapısını paylaşır. Bir sektör, gerçek bir proje başlayana kadar "Keşif aşamasında" olarak gösterilir.
+- **Site menüsü:** Ana Sayfa · Teknolojilerimiz · Projelerimiz · Ar-Ge ve İnovasyon · Hakkımızda · İletişim · Platforma Giriş (TR/EN).
+
 ## 1. Kesin marka kararı
 - Teknoloji girişiminin **tek marka adı: OLYERAS AI**.
 - OLY AI, OLY MAKİNE, OLYERAS TECH, OLYERAS AI RENT, OLYERAS AI BUILD ve benzeri ayrı markalar **kullanılmaz**. Modüller marka değil, özellik adıdır (ör. "OLYERAS AI içinde Hafriyat İhalesi").
-- OLYERAS AI, ileride birden fazla sektöre hizmet verebilecek bağımsız bir teknoloji platformudur. İlk dikey: iş makinesi kiralama, hafriyat, nakliye, inşaat satınalma. İlk pilot: **Didim**.
+- OLYERAS AI çok sektörlü bir YZ ve inovasyon girişimidir (§0.1). İlk proje: iş makinesi kiralama, hafriyat, nakliye, inşaat satınalma. İlk pilot: **Didim**.
 - **Alan adları:** `olyerasai.com` (ana), `olyerasai.com.tr` (ana adrese 301). Sağlayıcı: Natro. (Önceki `ai.olyeras.com.tr` önerisi iptal; D-016.)
-- **Slogan:** "Geleceği Birlikte Kodluyoruz." (EN: "Coding the Future, Together.")
+- **Slogan:** "Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat." (§0.1). Önceki "Geleceği Birlikte Kodluyoruz." sitede kullanılmıyor (D-019).
 - **Geçici iletişim:** info@olyeras.com
 - **Kimlik:** koyu lacivert `#0a1730`, siyah `#05070d`, beyaz, elektrik mavisi `#1d5bff` (düğme, beyaz metin) / `#4d8dff` (koyu zeminde vurgu). Gıda logosu kullanılmaz. Ayrıntı: BRAND_RESEARCH §4.
 - **Site:** Türkçe öncelikli + İngilizce (`/en`). Uygulama ekranları şimdilik Türkçe.

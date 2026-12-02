@@ -28,16 +28,24 @@ async function register(ctx, kind, name) {
 }
 const cCtx = await browser.newContext(ctxOpts); const sCtx = await browser.newContext(ctxOpts); const s2Ctx = await browser.newContext(ctxOpts);
 // 1) Müşteri kaydı + YZ ile talep
-// 0) Kurumsal site: TR/EN, slogan, dürüst durum etiketleri, iletişim
+// 0) Kurumsal site: TR/EN, menü, sayfalar, dürüst durum etiketleri, iletişim
 const v0 = await (await browser.newContext(ctxOpts)).newPage();
-await v0.goto(BASE); await v0.waitForSelector("text=Geleceği Birlikte Kodluyoruz.");
+await v0.goto(BASE); await v0.waitForSelector("h1:has-text('Yapay zekâ ile')"); await v0.waitForSelector("text=Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat.");
 if ((await v0.locator("html").getAttribute("lang")) !== "tr") fail("TR sayfa lang");
 if (!(await v0.content()).includes("mailto:info@olyeras.com")) fail("iletişim e-postası yok");
-if ((await v0.locator("text=Yol haritasında").count()) < 3) fail("durum etiketleri eksik");
 await scrollAll(v0); await shot(v0, "kurumsal-ana-sayfa");
-await v0.click("a[aria-label='English']"); await v0.waitForURL("**/en"); await v0.waitForSelector("text=Coding the Future, Together.");
+const menu = [["Teknolojilerimiz", "/teknolojiler", "Teknolojilerimiz"], ["Projelerimiz", "/projeler", "Projelerimiz"], ["Ar-Ge ve İnovasyon", "/ar-ge", "Ar-Ge ve İnovasyon"], ["Hakkımızda", "/hakkimizda", "Misyonumuz"], ["İletişim", "/iletisim", "info@olyeras.com"]];
+for (const [label, path, expectText] of menu) {
+  await v0.click(`header nav ul >> text=${label}`); await v0.waitForURL(`**${path}`); await v0.waitForSelector(`text=${expectText}`);
+}
+await v0.goto(`${BASE}/projeler`); await v0.click("a:has-text('OLYERAS AI İnşaat ve Satınalma Platformu')"); await v0.waitForURL("**/projeler/insaat-ve-satinalma");
+if ((await v0.locator("text=Yol haritasında").count()) < 3) fail("proje modül durum etiketleri eksik");
+await scrollAll(v0); await shot(v0, "proje-insaat");
+await v0.click("a[aria-label='English']"); await v0.waitForURL("**/en/projects/construction-and-procurement");
 if ((await v0.locator("html").getAttribute("lang")) !== "en") fail("EN sayfa lang");
+await v0.goto(`${BASE}/en`); await v0.waitForSelector("text=Solve. Simplify. Develop. Make a Difference.");
 await scrollAll(v0); await shot(v0, "kurumsal-en");
+await v0.goto(`${BASE}/hakkimizda`); await scrollAll(v0); await shot(v0, "hakkimizda");
 const csp = (await (await fetch(`${BASE}/`)).headers.get("content-security-policy")) ?? ""; if (!csp.includes("frame-ancestors 'none'")) fail("CSP başlığı yok");
 const c = await register(cCtx, "musteri", "insaat");
 await c.goto(`${BASE}/kiralama`);
@@ -134,7 +142,8 @@ const blocked = await (await cCtx.newPage()).goto(`${BASE}/admin`); if (!blocked
 await c.fill("#code", "000000"); await c.click("button:has-text('Doğrula')"); await c.waitForSelector("text=Kod hatalı");
 await c.fill("#code", totp(secret, 1)); await c.click("button:has-text('Doğrula')"); await c.waitForURL("**/panel");
 await c.setViewportSize({ width: 390, height: 844 });
-for (const path of ["/en", "/kiralama"]) { await c.goto(BASE + path); if (await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`mobilde yatay taşma: ${path}`); }
+for (const path of ["/en", "/kiralama", "/teknolojiler", "/projeler/insaat-ve-satinalma", "/hakkimizda", "/iletisim"]) { await c.goto(BASE + path); if (await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`mobilde yatay taşma: ${path}`); }
+await c.goto(BASE); await c.click("summary[aria-label='Menü']"); await c.click("details >> text=Hakkımızda"); await c.waitForURL("**/hakkimizda");
 await c.goto(BASE); await scrollAll(c);
 const overflow = await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 if (overflow) {

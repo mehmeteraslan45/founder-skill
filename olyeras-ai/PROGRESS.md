@@ -12,10 +12,11 @@
 | 2026-12-02 | Kurumsal site TR/EN (`/`, `/en`), kimlik v2 (lacivert/siyah/elektrik mavisi), slogan, SEO (hreflang, sitemap, robots) | ✅ |
 | 2026-12-02 | Fotoğraf meta verisi (GPS) temizliği | ✅ |
 | 2026-12-02 | Yayın paketi: Docker imajı (derlendi + üretim kipinde duman testi), Compose + Caddy, yedekleme, Natro DNS rehberi | ✅ |
+| 2026-12-02 | Kimlik genişletme: YZ/yazılım/Ar-Ge girişimi; yeni ana mesaj ve slogan; 7 maddelik menü; Teknolojilerimiz, Projelerimiz, İnşaat projesi sayfası, Ar-Ge, Hakkımızda (misyon/vizyon), İletişim (TR/EN); modüler proje kaydı; içerik dürüstlük testleri | ✅ |
 | - | Canlı yayın (VPS + DNS) | ⏳ kurucunun sunucu açması ve DNS girmesi gerekiyor |
 
 ## Test durumu (son çalıştırma)
-- Birim + entegrasyon: **43/43 geçti** (`npm run test:all`)
+- Birim + entegrasyon: **49/49 geçti** (`npm run test:all`)
 - Tarayıcı uçtan uca: **geçti** (`bash scripts/e2e.sh`)
 - Üretim imajı: derlendi, `APP_ENV=production` ile çalıştı; göçler otomatik; tüm ana sayfalar 200
 - Depo kök testleri: 29/29

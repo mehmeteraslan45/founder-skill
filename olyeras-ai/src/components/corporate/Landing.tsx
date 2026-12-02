@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { DICT, CONTACT_EMAIL, type Locale } from "@/i18n/dict";
+import { DICT, CONTACT_EMAIL, ROUTES, projectPath, type Locale } from "@/i18n/dict";
+import { PROJECTS, SECTORS } from "@/content/projects";
 import { Reveal } from "../Reveal";
 import { PlatformIcon } from "./PlatformIcon";
-
-const badge = { pilot: "bg-signal text-white", building: "bg-electric/15 text-electric ring-1 ring-electric/40", roadmap: "bg-white/5 text-mist ring-1 ring-white/15" } as const;
+import { StatusBadge, Section, card } from "./ui";
 
 export function Landing({ locale }: { locale: Locale }) {
-  const t = DICT[locale];
+  const t = DICT[locale]; const R = ROUTES[locale]; const first = PROJECTS[0];
   return (
     <div className="bg-night text-white">
       {/* HERO */}
@@ -21,73 +21,82 @@ export function Landing({ locale }: { locale: Locale }) {
             </h1>
             <p className="mt-5 max-w-xl text-lg text-mist">{t.hero.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/kiralama" className="btn px-5 py-3">{t.hero.primary}</Link>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center rounded-lg px-5 py-3 font-semibold ring-1 ring-white/20 transition hover:bg-white/5">{t.hero.secondary}</a>
+              <Link href={R.projects} className="btn px-5 py-3">{t.hero.primary}</Link>
+              <Link href={R.contact} className="inline-flex items-center rounded-lg px-5 py-3 font-semibold ring-1 ring-white/20 transition hover:bg-white/5">{t.hero.secondary}</Link>
             </div>
             <p className="mt-5 text-sm text-mist">{t.hero.note}</p>
-            <p className="mt-8 text-xl font-semibold tracking-tight text-white/90">“{t.slogan}”</p>
+            <p className="mt-8 text-lg font-semibold tracking-tight text-white/90 sm:text-xl">{t.slogan}</p>
           </div>
           <HeroVisual />
         </div>
       </section>
 
-      {/* PLATFORMLAR */}
-      <section id="platformlar" className="border-t border-white/10 bg-ink/60">
-        <div className="mx-auto max-w-6xl px-4 py-20">
-          <Reveal><h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.platformsTitle}</h2><p className="mt-3 max-w-2xl text-mist">{t.platformsLead}</p></Reveal>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {t.platforms.map((p, i) => (
-              <Reveal as="li" key={p.key} delay={(i % 4) * 70} className="group relative flex flex-col rounded-2xl border border-white/10 bg-white/[.03] p-5 transition hover:border-electric/50 hover:bg-white/[.06]">
-                <div className="flex items-start justify-between gap-2"><PlatformIcon k={p.key} /><span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${badge[p.status]}`}>{t.status[p.status]}</span></div>
-                <h3 className="mt-4 font-semibold leading-snug">{p.href ? <Link href={p.href} className="after:absolute after:inset-0 group-hover:text-electric">{p.title}</Link> : p.title}</h3>
-                <p className="mt-2 text-sm text-mist">{p.text}</p>
-              </Reveal>))}
-          </ul>
-        </div>
-      </section>
-
-      {/* NASIL ÇALIŞIR */}
-      <section id="nasil" className="mx-auto max-w-6xl px-4 py-20">
-        <Reveal><h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.howTitle}</h2></Reveal>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {t.how.map((s, i) => (
-            <Reveal as="li" key={s.t} delay={i * 90} className="relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/[.05] to-transparent p-6">
-              <span className="text-5xl font-bold text-electric/30">0{i + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold">{s.t}</h3><p className="mt-2 text-sm text-mist">{s.d}</p>
+      {/* TEKNOLOJİLER (özet) */}
+      <Section id="teknolojiler" title={t.home.techTitle} lead={t.home.techLead} tinted>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.techPage.items.slice(0, 6).map((it, i) => (
+            <Reveal as="li" key={it.key} delay={(i % 3) * 70} className={card}>
+              <div className="flex items-start justify-between gap-2"><PlatformIcon k={it.key} /><StatusBadge locale={locale} status={it.status} /></div>
+              <h3 className="mt-4 font-semibold">{it.title}</h3>
             </Reveal>))}
-        </ol>
-      </section>
+        </ul>
+        <Link href={R.tech} className="mt-6 inline-block font-semibold text-electric hover:underline">{t.home.techMore} →</Link>
+      </Section>
 
-      {/* İLKELER */}
-      <section id="ilkeler" className="border-y border-white/10 bg-ink/60">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 lg:grid-cols-[.8fr_1.2fr]">
-          <Reveal><h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.principlesTitle}</h2></Reveal>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {t.principles.map((p, i) => (
-              <Reveal as="li" key={p.t} delay={i * 70} className="rounded-2xl border border-white/10 p-5">
-                <h3 className="flex items-center gap-2 font-semibold"><span className="size-2 rounded-full bg-electric" aria-hidden="true" />{p.t}</h3><p className="mt-2 text-sm text-mist">{p.d}</p>
-              </Reveal>))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CTA / İLETİŞİM */}
-      <section id="iletisim" className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom,rgba(29,91,255,.35),transparent_60%)]" />
-        <Reveal className="mx-auto max-w-3xl px-4 py-24 text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.cta.title}</h2>
-          <p className="mt-4 text-mist">{t.cta.text}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/kayit" className="btn px-5 py-3">{t.cta.register}</Link>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center rounded-lg px-5 py-3 font-semibold ring-1 ring-white/20 hover:bg-white/5">{t.cta.mail}: {CONTACT_EMAIL}</a>
+      {/* PROJELER */}
+      <Section id="projeler" title={t.home.projectsTitle} lead={t.home.projectsLead}>
+        <Reveal className="relative overflow-hidden rounded-2xl border border-electric/40 bg-gradient-to-br from-signal/20 via-ink to-night p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2"><span className="text-xs font-semibold uppercase tracking-wider text-electric">{t.home.firstProject}</span><StatusBadge locale={locale} status={first.status} /></div>
+          <h3 className="mt-3 text-2xl font-bold">{first.title[locale]}</h3>
+          <p className="mt-2 max-w-2xl text-mist">{first.summary[locale]}</p>
+          {first.region && <p className="mt-2 text-sm text-mist">{first.region[locale]}</p>}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href={projectPath(locale, first.slug[locale])} className="btn">{t.projectsPage.open}</Link>
+            {first.appHref && <Link href={first.appHref} className="inline-flex items-center rounded-lg px-4 py-2.5 font-semibold ring-1 ring-white/20 hover:bg-white/5">{t.projectsPage.app}</Link>}
           </div>
         </Reveal>
-      </section>
+        <h3 className="mt-12 text-xl font-semibold">{t.home.sectorsTitle}</h3>
+        <p className="mt-1 text-sm text-mist">{t.home.sectorsNote}</p>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {SECTORS.map((s, i) => (
+            <Reveal as="li" key={s.key} delay={i * 60} className="rounded-xl border border-dashed border-white/20 p-4">
+              <PlatformIcon k={s.key} /><p className="mt-3 font-semibold">{s.title[locale]}</p><p className="mt-1 text-xs text-mist">{t.status.exploring}</p>
+            </Reveal>))}
+        </ul>
+        <Link href={R.projects} className="mt-6 inline-block font-semibold text-electric hover:underline">{t.home.projectsMore} →</Link>
+      </Section>
+
+      {/* DEĞERLER = SLOGAN */}
+      <Section id="degerler" title={t.home.valuesTitle} tinted>
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {t.values.map((v, i) => (
+            <Reveal as="li" key={v.t} delay={i * 80} className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[.05] to-transparent p-6">
+              <span className="text-5xl font-bold text-electric/30">0{i + 1}</span>
+              <h3 className="mt-2 text-lg font-semibold">{v.t}</h3><p className="mt-2 text-sm text-mist">{v.d}</p>
+            </Reveal>))}
+        </ol>
+      </Section>
+
+      <ContactCta locale={locale} />
     </div>
   );
 }
 
-/** Soyut ürün görseli: talep → yapılandırma → teklif. Gerçek veri iddiası yok (örnek etiketli). */
+export function ContactCta({ locale }: { locale: Locale }) {
+  const t = DICT[locale];
+  return (
+    <section id="iletisim" className="relative isolate overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom,rgba(29,91,255,.35),transparent_60%)]" />
+      <Reveal className="mx-auto max-w-3xl px-4 py-24 text-center">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t.cta.title}</h2>
+        <p className="mt-4 text-mist">{t.cta.text}</p>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="btn mt-8 px-5 py-3">{t.cta.mail}: {CONTACT_EMAIL}</a>
+      </Reveal>
+    </section>
+  );
+}
+
+/** Soyut ürün görseli (örnek etiketli; gerçek veri iddiası yok). */
 function HeroVisual() {
   return (
     <div className="anim-float relative mx-auto w-full max-w-md" aria-hidden="true">

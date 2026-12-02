@@ -1,6 +1,8 @@
 # OLYERAS AI
 
-*Geleceği Birlikte Kodluyoruz.* · olyerasai.com · info@olyeras.com
+*Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat.* · olyerasai.com · info@olyeras.com
+
+Türkiye merkezli yapay zekâ, yazılım, araştırma ve inovasyon girişimi. İlk proje: inşaat ve satınalma platformu (pilot: Didim).
 
 Yapay zekâ destekli iş makinesi kiralama, hafriyat, nakliye ve inşaat satınalma platformu. Pilot: Didim.
 Durum: **yerel prototip (MVP v0.1)**, canlı değil. Ayrıntı: `docs/STATUS.md`.
@@ -23,13 +25,16 @@ bash scripts/e2e.sh   # üretim derlemesi + tarayıcı uçtan uca akış
 ```
 
 ## Sayfalar
-`/` kurumsal site (TR) · `/en` (EN) · `/kiralama` talep + arama + vitrin · `/makineler` katalog ve filtreler · `/makineler/kategori/[slug]` · `/makine/[id]` · `/firma/[id]` · `/favoriler` · `/panel` · `/panel/makine/[id]` · `/talep/[id]` (teklifler + mesajlar) · `/hesap` (2FA) · `/admin`
+`/` ana sayfa · `/teknolojiler` · `/projeler` · `/projeler/insaat-ve-satinalma` · `/ar-ge` · `/hakkimizda` · `/iletisim` (EN karşılıkları `/en/...`) · `/kiralama` talep + arama + vitrin · `/makineler` katalog ve filtreler · `/makineler/kategori/[slug]` · `/makine/[id]` · `/firma/[id]` · `/favoriler` · `/panel` · `/panel/makine/[id]` · `/talep/[id]` (teklifler + mesajlar) · `/hesap` (2FA) · `/admin`
 
 ## MVP kapsamı
 Firma üyeliği · makine kaydı · müsaitlik (blok + rezervasyon çakışma engeli) · kiralama/hafriyat/nakliye talebi · YZ destekli talep analizi (kural tabanlı, sağlayıcıdan bağımsız) · teklif toplama · açıklanabilir teklif karşılaştırma + anormal fiyat uyarısı · talep/iş durumu takibi · komisyon tahakkuku · yönetici paneli.
 
 ## Yayın
 `docs/DEPLOYMENT.md`: Docker (`Dockerfile`, `docker-compose.prod.yml`, `deploy/Caddyfile`), Natro DNS kayıtları, kontrol listesi.
+
+## Yeni proje/sektör eklemek
+`src/content/projects.ts` içindeki `PROJECTS` dizisine kayıt ekleyin (TR/EN metin, durum, modüller). Projeler sayfası, proje detay sayfası (TR/EN), dil düğmesi ve site haritası otomatik güncellenir. Durum yalnız gerçeği yansıtmalı (`tests/site.test.ts` denetler).
 
 ## Yapı
 ```

@@ -1,79 +1,154 @@
 // Kurumsal site metinleri (TR/EN). Uygulama ekranları şimdilik Türkçe (BACKLOG I-01).
-// Kural: sahte müşteri, referans veya başarı istatistiği YOK. Durumlar dürüst etiketlenir.
+// Kural: sahte müşteri, referans veya başarı istatistiği YOK. Geliştirilmemiş teknoloji tamamlanmış gösterilmez.
 export type Locale = "tr" | "en";
-export type PlatformStatus = "pilot" | "building" | "roadmap";
+export type PageKey = "home" | "tech" | "projects" | "research" | "about" | "contact";
+export type StatusKey = "pilot" | "building" | "roadmap" | "exploring";
 
 export const CONTACT_EMAIL = "info@olyeras.com";
 export const SITE_URL = "https://olyerasai.com";
 
+export const ROUTES: Record<Locale, Record<PageKey, string>> = {
+  tr: { home: "/", tech: "/teknolojiler", projects: "/projeler", research: "/ar-ge", about: "/hakkimizda", contact: "/iletisim" },
+  en: { home: "/en", tech: "/en/technologies", projects: "/en/projects", research: "/en/research", about: "/en/about", contact: "/en/contact" },
+};
+export const projectPath = (locale: Locale, slug: string) => `${ROUTES[locale].projects}/${slug}`;
+
 const tr = {
   locale: "tr" as Locale, htmlLang: "tr",
-  slogan: "Geleceği Birlikte Kodluyoruz.",
-  meta: { title: "OLYERAS AI | Yapay zekâ destekli inşaat ve satınalma platformu", description: "OLYERAS AI; iş makinesi kiralama, operatör bulma, malzeme tedariki, teklif karşılaştırma ve hakediş takibini tek platformda yapay zekâ ile birleştiren Türk teknoloji girişimidir." },
-  nav: { platforms: "Platformlar", how: "Nasıl çalışır", principles: "İlkeler", contact: "İletişim", app: "Pilot platform", login: "Giriş", register: "Firma kaydı", lang: "EN", langHref: "/en", langLabel: "English" },
-  hero: { eyebrow: "Yapay zekâ · İnşaat · Satınalma", title: ["Sahadaki işi", "yapay zekâ ile", "hızlandırıyoruz."], lead: "İş makinesi, operatör, malzeme ve taşeron ihtiyacını tek talepte topluyor; doğrulanmış firmalardan teklifleri karşılaştırıyor, işi ve hakedişi kayıt altına alıyoruz.", primary: "Pilot platformu incele", secondary: "Bize ulaşın", note: "İlk pilot bölge: Didim. Pilot süresince firma kaydı ücretsizdir." },
-  status: { pilot: "Pilot geliştirmede", building: "Geliştiriliyor", roadmap: "Yol haritasında" } as Record<PlatformStatus, string>,
-  platformsTitle: "Platformlar", platformsLead: "Tek hesap, tek marka. Modüller birbirine bağlı çalışır; her biri gerçek saha ihtiyacından doğar.",
-  platforms: [
-    { key: "rent", title: "YZ destekli iş makinesi kiralama", text: "İhtiyacınızı kendi cümlenizle yazın; talep yapılandırılır, uygun firmalara gider.", status: "pilot", href: "/kiralama" },
-    { key: "operator", title: "Operatör ve iş makinesi bulma", text: "Müsaitlik takvimi, teknik özellik ve konuma göre filtrelenen makine kataloğu.", status: "pilot", href: "/makineler" },
-    { key: "quotes", title: "Otomatik teklif toplama ve karşılaştırma", text: "Fiyat, başlangıç, vade ve kapsam yan yana; olağan dışı fiyatlar işaretlenir.", status: "pilot", href: "/kiralama" },
-    { key: "progress", title: "Hakediş ve operasyon takibi", text: "İş emri, günlük puantaj ve müşteri onaylı hakediş tutanağı.", status: "building" },
-    { key: "materials", title: "İnşaat malzemesi tedarik sistemi", text: "Kalem kalem teklif, teslim süresi ve tedarikçi karşılaştırması.", status: "roadmap" },
-    { key: "procurement", title: "Satınalma yönetim yazılımı", text: "Kurumlar için talep, onay akışı, bütçe ve tedarikçi yönetimi.", status: "roadmap" },
-    { key: "crew", title: "Usta ve taşeron bulma", text: "Belgeleri doğrulanmış usta ve taşeronlarla iş eşleştirme.", status: "roadmap" },
-    { key: "voice", title: "WhatsApp ve sesli yapay zekâ", text: "Sahadan sesli mesajla talep; KVKK ve ticari ileti kurallarına uygun bildirim.", status: "roadmap" },
-  ] as { key: string; title: string; text: string; status: PlatformStatus; href?: string }[],
-  howTitle: "Nasıl çalışır",
-  how: [
-    { t: "Yazın veya söyleyin", d: "\"Yarın Altınkum'da 3 gün operatörlü mini ekskavatör lazım.\" Yapay zekâ talebi forma dönüştürür, eksikleri sorar." },
-    { t: "Teklifler gelsin", d: "Talep bölgedeki doğrulanmış firmalara gider. Firma adınız teklif kabulüne kadar gizli kalır." },
-    { t: "Karşılaştırın, kabul edin", d: "Gerekçeli sıralama ile seçin. Rezervasyon, iş emri ve kayıt otomatik oluşur." },
+  slogan: "Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat.",
+  meta: { title: "OLYERAS AI | Yapay zekâ ile geleceği geliştiriyoruz", description: "OLYERAS AI; Türkiye merkezli, küresel hedefleri olan bir yapay zekâ, yazılım, araştırma ve inovasyon girişimidir. Gerçek sorunlara akıllı çözümler geliştiriyoruz." },
+  nav: { home: "Ana Sayfa", tech: "Teknolojilerimiz", projects: "Projelerimiz", research: "Ar-Ge ve İnovasyon", about: "Hakkımızda", contact: "İletişim", login: "Platforma Giriş", menu: "Menü", lang: "EN", langLabel: "English" },
+  status: { pilot: "Pilot geliştirmede", building: "Geliştiriliyor", roadmap: "Yol haritasında", exploring: "Keşif aşamasında" } as Record<StatusKey, string>,
+  hero: { eyebrow: "Yapay zekâ · Yazılım · Araştırma · İnovasyon", title: ["Yapay zekâ ile", "geleceği", "geliştiriyoruz."], lead: "Gerçek sorunlara akıllı çözümler üretiyor, işleri kolaylaştırıyor ve insanlığa değer katacak teknolojiler geliştiriyoruz.", primary: "Projelerimizi inceleyin", secondary: "Bize ulaşın", note: "Türkiye merkezli, küresel hedefli erken aşama teknoloji girişimi." },
+  values: [
+    { t: "Çözüm Üret", d: "Gerçek bir sorunu tanımlamadan teknoloji geliştirmeyiz." },
+    { t: "Kolaylaştır", d: "Karmaşık süreçleri sade ve erişilebilir araçlara dönüştürürüz." },
+    { t: "Geliştir", d: "Ölçer, öğrenir ve sürekli iyileştiririz." },
+    { t: "Fark Yarat", d: "İnsanlara, işletmelere ve topluma somut değer katarız." },
   ],
-  principlesTitle: "İlkelerimiz",
-  principles: [
-    { t: "Gerçek veri", d: "Fiyat, stok ve müsaitlik yalnız firmalardan gelir. Yapay zekâ rakam uydurmaz." },
-    { t: "İnsan onayı", d: "İş güvenliği, kaldırma kapasitesi ve operatör yeterliliği kararlarını yapay zekâ vermez." },
-    { t: "Güvenlik ve KVKK", d: "İki aşamalı doğrulama, şifreli gizli anahtarlar, maskelenmiş kişisel veri, denetim kaydı." },
-    { t: "Bağımsız altyapı", d: "Sağlayıcıdan bağımsız yapay zekâ katmanı; yapay zekâ kapalıyken de temel sistem çalışır." },
-  ],
-  cta: { title: "Pilot programına katılın", text: "Didim'de iş makinesi, hafriyat veya inşaat firmasıysanız, pilot süresince ücretsiz kaydolabilirsiniz.", register: "Firma kaydı", mail: "E-posta gönderin" },
-  footer: { rights: "Tüm hakları saklıdır.", independent: "OLYERAS AI bir aracılık platformudur; hizmeti tedarikçi firma sunar.", kvkk: "KVKK aydınlatma metni (taslak)", test: "Yayın öncesi sürüm" },
+  home: {
+    techTitle: "Teknolojilerimiz", techLead: "Yapay zekâyı sorunun kendisinden başlayarak, ölçülebilir ve güvenli biçimde uyguluyoruz.", techMore: "Tüm teknolojiler",
+    projectsTitle: "Projelerimiz", projectsLead: "Her proje, bir sektördeki gerçek bir ihtiyaçtan doğar. İlk projemiz inşaat ve satınalma alanında.", projectsMore: "Tüm projeler",
+    firstProject: "İlk projemiz", sectorsTitle: "Gelecekte odaklanabileceğimiz sektörler", sectorsNote: "Bu alanlar bugün keşif aşamasındadır; henüz geliştirilmiş bir ürün yoktur.",
+    valuesTitle: "Değerlerimiz",
+  },
+  techPage: {
+    title: "Teknolojilerimiz", lead: "Geliştirdiğimiz ve kullandığımız teknolojiler, gerçek durumlarıyla birlikte. Tamamlanmamış hiçbir şeyi tamamlanmış gibi göstermiyoruz.",
+    items: [
+      { key: "nlu", title: "Doğal dil ile talep anlama", text: "Serbest metinle yazılan ihtiyacı yapılandırılmış forma dönüştürür, eksik bilgiyi sorar. Bugün Türkçe kural tabanlı çalışan bir sürüm pilotta; dil modeli entegrasyonu için sağlayıcıdan bağımsız arayüz hazır.", status: "pilot" as StatusKey },
+      { key: "decision", title: "Açıklanabilir karar desteği", text: "Teklifleri fiyat, başlangıç, vade ve firma puanıyla gerekçeli sıralar; olağan dışı fiyatları istatistiksel olarak işaretler. Son karar her zaman insandadır.", status: "pilot" as StatusKey },
+      { key: "secure", title: "Güvenli platform altyapısı", text: "İki aşamalı doğrulama, şifreli gizli anahtarlar, kişisel veri maskeleme, fotoğraflarda konum verisi temizliği ve denetim kaydı.", status: "pilot" as StatusKey },
+      { key: "agnostic", title: "Sağlayıcıdan bağımsız yapay zekâ katmanı", text: "Farklı yapay zekâ sağlayıcılarının değiştirilebilir biçimde kullanılması; yapay zekâ devre dışıyken temel sistemin çalışmaya devam etmesi.", status: "building" as StatusKey },
+      { key: "voice", title: "Konuşma tanıma ve sesli asistan", text: "Sahadan sesli mesajla talep oluşturma ve WhatsApp entegrasyonu.", status: "roadmap" as StatusKey },
+      { key: "vision", title: "Belge ve görüntü işleme", text: "Belge doğrulama ve saha fotoğraflarından bilgi çıkarımı üzerine ön araştırma.", status: "exploring" as StatusKey },
+    ],
+  },
+  projectsPage: { title: "Projelerimiz", lead: "OLYERAS AI modüler bir yapıda büyür: her yeni sektör bir proje olarak eklenir; ortak hesap, güvenlik ve yapay zekâ altyapısını paylaşır.", open: "Projeyi incele", app: "Platforma git", modulesTitle: "Modüller", problemTitle: "Çözdüğümüz sorun", approachTitle: "Yaklaşımımız", back: "Tüm projeler" },
+  researchPage: {
+    title: "Ar-Ge ve İnovasyon", lead: "Araştırmayı ürüne dönüştürmeyi hedefliyoruz. Ar-Ge çalışmalarımız erken aşamadadır; burada yalnız gerçekten üzerinde çalıştığımız alanları paylaşıyoruz.",
+    approachTitle: "Yaklaşımımız",
+    approach: [
+      { t: "Önce sorun", d: "Her çalışma, sahadan gelen tanımlı bir sorunla başlar." },
+      { t: "Ölçülebilir deney", d: "Başarıyı baştan tanımlar, gerçek veriyle ölçeriz; sonucu ne olursa olsun kayda geçiririz." },
+      { t: "Tasarımdan gizlilik", d: "Kişisel veriyi en aza indirir, maskeler ve yerinde tutarız (KVKK)." },
+      { t: "İnsan denetimi", d: "Güvenlik ve sorumluluk gerektiren kararları yapay zekâya bırakmayız." },
+    ],
+    areasTitle: "Çalışma alanları",
+    areas: [
+      { t: "Sahaya özgü Türkçe dil anlama", d: "İnşaat ve satınalma diline özgü talep yapılandırma.", status: "building" as StatusKey },
+      { t: "Açıklanabilir karar destek", d: "Kullanıcının nedenini anlayabildiği sıralama ve uyarılar.", status: "building" as StatusKey },
+      { t: "Gizlilik koruyan veri işleme", d: "Yapay zekâya giden veriyi sınırlama ve maskeleme yöntemleri.", status: "building" as StatusKey },
+      { t: "Sektörler arası ortak altyapı", d: "Yeni sektör projelerinin aynı güvenli çekirdeği paylaşması.", status: "exploring" as StatusKey },
+    ],
+    collabTitle: "İşbirliği", collab: "Üniversiteler, araştırma kurumları ve sektör paydaşlarıyla işbirliğine açığız. Ortak çalışma önerileriniz için bize yazın.",
+  },
+  aboutPage: {
+    title: "Hakkımızda", lead: "OLYERAS AI, Türkiye merkezli, küresel hedefleri olan bir yapay zekâ, yazılım, araştırma ve inovasyon girişimidir.",
+    who: "Gerçek sorunlara akıllı çözümler üretmek için kurulduk. İlk projemizi, ekibimizin tecrübe sahibi olduğu inşaat ve satınalma alanında geliştiriyoruz; ilk pilot bölgemiz Didim. Aynı güvenli ve modüler altyapı üzerinde, ileride farklı sektörlerde yeni projeler geliştirmeyi hedefliyoruz.",
+    missionTitle: "Misyonumuz", mission: "Gerçek sorunlara yapay zekâ ile akıllı, güvenilir ve erişilebilir çözümler üreterek işleri kolaylaştırmak ve insanlığa değer katmak.",
+    visionTitle: "Vizyonumuz", vision: "Türkiye'den doğan, dünya ölçeğinde güvenilen; farklı sektörlerde insan odaklı yapay zekâ çözümleri geliştiren bir teknoloji ve inovasyon şirketi olmak.",
+    valuesTitle: "Değerlerimiz", stageTitle: "Bugün neredeyiz?", stage: "Erken aşamadayız. İlk projemiz pilot geliştirme sürecinde; diğer alanlar yol haritasında veya keşif aşamasında. Müşteri sayısı ya da başarı istatistiği paylaşmıyoruz; paylaşacak doğrulanmış verimiz olduğunda paylaşacağız.",
+  },
+  contactPage: {
+    title: "İletişim", lead: "Proje, pilot programı, işbirliği veya basın talepleriniz için bize e-posta ile ulaşın.",
+    topics: [
+      { t: "Pilot programı", d: "Didim'de iş makinesi, hafriyat veya inşaat firmasıysanız pilot süresince ücretsiz kaydolabilirsiniz." },
+      { t: "Ar-Ge ve işbirliği", d: "Araştırma ve ortak proje önerileri." },
+      { t: "Genel", d: "Diğer tüm sorularınız." },
+    ],
+    mail: "E-posta gönderin", register: "Firma kaydı", privacy: "İletişim verileriniz yalnız talebinizi yanıtlamak için kullanılır.",
+  },
+  cta: { title: "Birlikte geliştirelim", text: "Projelerimiz, pilot programımız veya işbirliği için bize yazın.", mail: "E-posta gönderin" },
+  footer: { rights: "Tüm hakları saklıdır.", independent: "OLYERAS AI platformlarında hizmeti tedarikçi firmalar sunar; OLYERAS AI aracılık eder.", kvkk: "KVKK aydınlatma metni (taslak)", test: "Yayın öncesi sürüm" },
 };
 type Dict = typeof tr;
 
 const en: Dict = {
   locale: "en", htmlLang: "en",
-  slogan: "Coding the Future, Together.",
-  meta: { title: "OLYERAS AI | AI-powered construction and procurement platform", description: "OLYERAS AI is a Turkish technology startup bringing equipment rental, operator matching, materials sourcing, quote comparison and progress tracking into one AI-assisted platform." },
-  nav: { platforms: "Platforms", how: "How it works", principles: "Principles", contact: "Contact", app: "Pilot platform (TR)", login: "Sign in", register: "Register company", lang: "TR", langHref: "/", langLabel: "Türkçe" },
-  hero: { eyebrow: "AI · Construction · Procurement", title: ["We accelerate", "work on site", "with AI."], lead: "We turn equipment, operator, materials and subcontractor needs into one request, compare quotes from verified companies, and keep the job and its progress on record.", primary: "Explore the pilot", secondary: "Contact us", note: "First pilot region: Didim, Türkiye. Company registration is free during the pilot." },
-  status: { pilot: "Pilot in development", building: "In development", roadmap: "On the roadmap" },
-  platformsTitle: "Platforms", platformsLead: "One account, one brand. Modules work together, each built around a real need on site.",
-  platforms: [
-    { key: "rent", title: "AI-assisted equipment rental", text: "Describe what you need in your own words; the request is structured and routed to suitable companies.", status: "pilot", href: "/kiralama" },
-    { key: "operator", title: "Operator and machine finder", text: "A machine catalogue filtered by availability, specifications and location.", status: "pilot", href: "/makineler" },
-    { key: "quotes", title: "Automated quote collection and comparison", text: "Price, start date, payment terms and scope side by side; unusual prices are flagged.", status: "pilot", href: "/kiralama" },
-    { key: "progress", title: "Progress payments and operations", text: "Work orders, daily timesheets and customer-approved progress records.", status: "building" },
-    { key: "materials", title: "Construction materials sourcing", text: "Line-by-line quotes, lead times and supplier comparison.", status: "roadmap" },
-    { key: "procurement", title: "Procurement management software", text: "Requests, approval flows, budgets and supplier management for organisations.", status: "roadmap" },
-    { key: "crew", title: "Tradespeople and subcontractors", text: "Matching jobs with verified tradespeople and subcontractors.", status: "roadmap" },
-    { key: "voice", title: "WhatsApp and voice AI", text: "Requests by voice message from the field, with compliant notifications.", status: "roadmap" },
+  slogan: "Solve. Simplify. Develop. Make a Difference.",
+  meta: { title: "OLYERAS AI | Developing the future with artificial intelligence", description: "OLYERAS AI is a Türkiye-based artificial intelligence, software, research and innovation startup with global ambitions, building smart solutions to real problems." },
+  nav: { home: "Home", tech: "Technologies", projects: "Projects", research: "R&D and Innovation", about: "About", contact: "Contact", login: "Platform Login", menu: "Menu", lang: "TR", langLabel: "Türkçe" },
+  status: { pilot: "Pilot in development", building: "In development", roadmap: "On the roadmap", exploring: "Exploration stage" },
+  hero: { eyebrow: "AI · Software · Research · Innovation", title: ["Developing", "the future", "with AI."], lead: "We build smart solutions to real problems, make work easier and develop technologies that add value to humanity.", primary: "Explore our projects", secondary: "Contact us", note: "An early-stage technology startup based in Türkiye, with global ambitions." },
+  values: [
+    { t: "Solve", d: "We never build technology without first defining a real problem." },
+    { t: "Simplify", d: "We turn complex processes into clear, accessible tools." },
+    { t: "Develop", d: "We measure, learn and keep improving." },
+    { t: "Make a Difference", d: "We create tangible value for people, businesses and society." },
   ],
-  howTitle: "How it works",
-  how: [
-    { t: "Type or say it", d: "\"I need an operated mini excavator in Altınkum for 3 days from tomorrow.\" AI turns it into a form and asks for anything missing." },
-    { t: "Receive quotes", d: "The request goes to verified local companies. Your company name stays hidden until you accept a quote." },
-    { t: "Compare and accept", d: "Choose with a ranked, explained comparison. Booking, work order and records are created automatically." },
-  ],
-  principlesTitle: "Our principles",
-  principles: [
-    { t: "Real data", d: "Prices, stock and availability come only from companies. AI never invents numbers." },
-    { t: "Human approval", d: "AI does not make safety, lifting capacity or operator competence decisions." },
-    { t: "Security and privacy", d: "Two-factor authentication, encrypted secrets, masked personal data and audit logs (KVKK-aware)." },
-    { t: "Independent stack", d: "Provider-agnostic AI layer; the core system keeps working when AI is off." },
-  ],
-  cta: { title: "Join the pilot", text: "If you run an equipment, earthworks or construction company in Didim, you can register free of charge during the pilot.", register: "Register company", mail: "Send an email" },
-  footer: { rights: "All rights reserved.", independent: "OLYERAS AI is an intermediary platform; services are provided by supplier companies.", kvkk: "Privacy notice (draft, Turkish)", test: "Pre-release version" },
+  home: {
+    techTitle: "Our technologies", techLead: "We apply AI starting from the problem itself, in measurable and secure ways.", techMore: "All technologies",
+    projectsTitle: "Our projects", projectsLead: "Every project starts from a real need in a sector. Our first project is in construction and procurement.", projectsMore: "All projects",
+    firstProject: "Our first project", sectorsTitle: "Sectors we may focus on in the future", sectorsNote: "These areas are at the exploration stage today; no product has been developed yet.",
+    valuesTitle: "Our values",
+  },
+  techPage: {
+    title: "Our technologies", lead: "The technologies we build and use, with their real status. We never present anything unfinished as finished.",
+    items: [
+      { key: "nlu", title: "Natural-language request understanding", text: "Turns a free-text need into a structured form and asks for missing details. A rule-based Turkish version is in the pilot today; a provider-agnostic interface is ready for language-model integration.", status: "pilot" },
+      { key: "decision", title: "Explainable decision support", text: "Ranks quotes by price, start date, payment terms and supplier rating with reasons, and flags unusual prices statistically. The final decision always stays with a person.", status: "pilot" },
+      { key: "secure", title: "Secure platform foundation", text: "Two-factor authentication, encrypted secrets, personal-data masking, location metadata removal from photos and audit logs.", status: "pilot" },
+      { key: "agnostic", title: "Provider-agnostic AI layer", text: "Interchangeable use of different AI providers; the core system keeps working when AI is disabled.", status: "building" },
+      { key: "voice", title: "Speech recognition and voice assistant", text: "Creating requests by voice message from the field, and WhatsApp integration.", status: "roadmap" },
+      { key: "vision", title: "Document and image processing", text: "Early research on document verification and extracting information from site photos.", status: "exploring" },
+    ],
+  },
+  projectsPage: { title: "Our projects", lead: "OLYERAS AI grows modularly: each new sector is added as a project that shares common accounts, security and AI infrastructure.", open: "View project", app: "Go to platform (TR)", modulesTitle: "Modules", problemTitle: "The problem", approachTitle: "Our approach", back: "All projects" },
+  researchPage: {
+    title: "R&D and Innovation", lead: "We aim to turn research into products. Our R&D work is at an early stage; we only share areas we are actually working on.",
+    approachTitle: "Our approach",
+    approach: [
+      { t: "Problem first", d: "Every piece of work starts from a defined problem in the field." },
+      { t: "Measurable experiments", d: "We define success up front, measure with real data and record the result, whatever it is." },
+      { t: "Privacy by design", d: "We minimise, mask and localise personal data (KVKK)." },
+      { t: "Human oversight", d: "We do not leave safety- or liability-critical decisions to AI." },
+    ],
+    areasTitle: "Research areas",
+    areas: [
+      { t: "Domain-specific Turkish language understanding", d: "Structuring requests in construction and procurement language.", status: "building" },
+      { t: "Explainable decision support", d: "Rankings and alerts users can understand.", status: "building" },
+      { t: "Privacy-preserving data processing", d: "Methods to limit and mask data sent to AI.", status: "building" },
+      { t: "Shared cross-sector foundation", d: "New sector projects sharing the same secure core.", status: "exploring" },
+    ],
+    collabTitle: "Collaboration", collab: "We are open to collaboration with universities, research institutions and industry stakeholders. Write to us with your proposals.",
+  },
+  aboutPage: {
+    title: "About us", lead: "OLYERAS AI is a Türkiye-based artificial intelligence, software, research and innovation startup with global ambitions.",
+    who: "We were founded to build smart solutions to real problems. We are developing our first project in construction and procurement, where our team has hands-on experience; our first pilot region is Didim. On the same secure, modular foundation we aim to develop new projects in other sectors.",
+    missionTitle: "Our mission", mission: "To make work easier and add value to humanity by building smart, reliable and accessible AI solutions to real problems.",
+    visionTitle: "Our vision", vision: "To become a technology and innovation company born in Türkiye and trusted worldwide, developing human-centred AI solutions across sectors.",
+    valuesTitle: "Our values", stageTitle: "Where are we today?", stage: "We are at an early stage. Our first project is in pilot development; other areas are on the roadmap or at the exploration stage. We do not publish customer numbers or success statistics; we will when we have verified data to share.",
+  },
+  contactPage: {
+    title: "Contact", lead: "Reach us by email about projects, the pilot programme, collaboration or press.",
+    topics: [
+      { t: "Pilot programme", d: "If you run an equipment, earthworks or construction company in Didim, you can register free of charge during the pilot." },
+      { t: "R&D and collaboration", d: "Research and joint project proposals." },
+      { t: "General", d: "Any other questions." },
+    ],
+    mail: "Send an email", register: "Register company (TR)", privacy: "Your contact details are only used to respond to your request.",
+  },
+  cta: { title: "Let's build together", text: "Write to us about our projects, the pilot programme or collaboration.", mail: "Send an email" },
+  footer: { rights: "All rights reserved.", independent: "Services on OLYERAS AI platforms are provided by supplier companies; OLYERAS AI acts as an intermediary.", kvkk: "Privacy notice (draft, Turkish)", test: "Pre-release version" },
 };
 export const DICT: Record<Locale, Dict> = { tr, en };

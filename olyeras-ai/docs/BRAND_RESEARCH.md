@@ -31,7 +31,8 @@
 ## 4. Kurumsal kimlik v2 (2026-12-02, kurucu talimatı; D-016)
 | Öğe | Karar |
 |---|---|
-| Slogan | **Geleceği Birlikte Kodluyoruz.** / EN: *Coding the Future, Together.* |
+| Ana mesaj | **Yapay zekâ ile geleceği geliştiriyoruz.** / EN: *Developing the future with AI.* |
+| Slogan | **Çözüm Üret. Kolaylaştır. Geliştir. Fark Yarat.** / EN: *Solve. Simplify. Develop. Make a Difference.* (D-019) |
 | İşaret | Lacivert kare içinde yükselen üç düğümlü hat (veri akışı + kazıcı kolu), mavi gradyan çizgi, beyaz düğümler (`src/components/Logo.tsx`, `public/icon.svg`) |
 | Alternatif A | Yalnız kelime markası: "OLYERAS" beyaz/lacivert + "AI" elektrik mavisi (tescil başvurusuyla birebir, en ucuz baskı) |
 | Alternatif B | Köşeli "O" içinde devre izi; tek renk (favicon, araç giydirme) |

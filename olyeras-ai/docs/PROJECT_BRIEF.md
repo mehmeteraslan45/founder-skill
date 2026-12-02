@@ -1,5 +1,7 @@
 # PROJECT BRIEF: OLYERAS AI
 
+> **Kapsam (D-019):** OLYERAS AI, Türkiye merkezli, küresel hedefli bir yapay zekâ, yazılım, araştırma ve inovasyon girişimidir. Bu belge **ilk projeyi** (inşaat ve satınalma platformu) anlatır. Misyon/vizyon: CLAUDE.md §0.1. Diğer sektörler: `src/content/projects.ts` (keşif aşaması).
+
 **Tek cümle:** İnşaat ve otel firmalarının iş makinesi, hafriyat, nakliye ve malzeme ihtiyacını tek talepte yapılandırıp doğrulanmış yerel tedarikçilerden karşılaştırmalı teklif toplayan, işi ve hakedişi kayıt altına alan, komisyonla çalışan platform.
 
 | Başlık | İçerik |
