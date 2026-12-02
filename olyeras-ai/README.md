@@ -20,6 +20,9 @@ npm run test:all      # geçici PostgreSQL + göç + tip kontrolü + birim/enteg
 bash scripts/e2e.sh   # üretim derlemesi + tarayıcı uçtan uca akış
 ```
 
+## Sayfalar
+`/` talep + arama + vitrin · `/makineler` katalog ve filtreler · `/makineler/kategori/[slug]` · `/makine/[id]` · `/firma/[id]` · `/panel` · `/talep/[id]` · `/admin`
+
 ## MVP kapsamı
 Firma üyeliği · makine kaydı · müsaitlik (blok + rezervasyon çakışma engeli) · kiralama/hafriyat/nakliye talebi · YZ destekli talep analizi (kural tabanlı, sağlayıcıdan bağımsız) · teklif toplama · açıklanabilir teklif karşılaştırma + anormal fiyat uyarısı · talep/iş durumu takibi · komisyon tahakkuku · yönetici paneli.
 

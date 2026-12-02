@@ -36,19 +36,39 @@ const reqUrl = c.url(); console.log("talep oluştu:", reqUrl);
 // 2) Tedarikçi kaydı, makine, teklif
 const s = await register(sCtx, "tedarikci", "hafriyat");
 await shot(s, "tedarikci-panel-bos");
-await s.selectOption("#m-cat", { label: "Mini Ekskavatör" }); await s.fill("#m-brand", "TESTMARKA"); await s.fill("#m-year", "2020");
+await s.selectOption("#m-cat", { label: "Mini Ekskavatör" }); await s.fill("#m-title", "Operatörlü 3,5 ton mini ekskavatör, kırıcı ataşmanlı");
+await s.fill("#m-brand", "TESTMARKA"); await s.fill("#m-model", "MX35"); await s.fill("#m-year", "2020"); await s.fill("#m-cap", "3,5".replace(",", ".")); await s.fill("#m-unit", "ton");
+await s.fill("#m-rate", "9.000"); await s.fill("#m-nb", "Altınkum"); await s.fill("#m-desc", "Dar sokak ve villa temeli için uygun. Kırıcı ataşmanı mevcut.");
 await s.click("button:has-text('Makine ekle')"); await s.waitForSelector("text=Makine eklendi.");
 await s.goto(reqUrl);
 if (!(await s.content()).includes("Gizli")) fail("müşteri adı tedarikçiye açık");
 await s.selectOption("#o-m", { index: 1 }); await s.fill("#o-p", "45.000"); await s.check("input[name=includesFuel]");
 await s.click("button:has-text('Teklif ver')"); await s.waitForSelector("text=Teklifiniz iletildi.");
 await shot(s, "tedarikci-teklif-verdi");
+// --- Katalog akışı (giriş yapmamış ziyaretçi + müşteri) ---
+const v = await (await browser.newContext(ctxOpts)).newPage();
+await v.goto(`${BASE}/makineler`); await v.waitForSelector("text=Operatörlü 3,5 ton mini ekskavatör");
+if ((await v.content()).match(/05\d{2}[ ]?\d{3}/)) fail("katalogda telefon görünüyor");
+await v.selectOption("#f-o", "0"); await v.click("button:has-text('Filtrele')"); await v.waitForSelector("text=Bu kriterlere uygun makine bulunamadı.");
+await v.goto(`${BASE}/makineler/kategori/mini_ekskavator`); await v.waitForSelector("h1:has-text('Kiralık Mini Ekskavatör')");
+await shot(v, "katalog-kategori");
+await v.click("a:has-text('Operatörlü 3,5 ton mini ekskavatör')"); await v.waitForSelector("text=Müsaitlik (önümüzdeki 5 hafta)");
+await shot(v, "makine-detay");
+await v.click("a:has-text('TEST hafriyat Ltd')"); await v.waitForSelector("h2:has-text('Filo')"); await shot(v, "firma-profili");
+// Müşteri makine sayfasından yalnız bu firmaya özel talep açar
+await c.goto(`${BASE}/makineler/kategori/mini_ekskavator`); await c.click("a:has-text('Operatörlü 3,5 ton mini ekskavatör')");
+await c.fill("#r-d", "2"); await c.fill("#r-t", "Havuz kazısı"); await c.uncheck("input[name=broadcast]");
+await c.click("button:has-text('Bu makine için teklif iste')"); await c.waitForURL(/\/talep\/\d+/);
+const targetedUrl = c.url();
+await s.goto(`${BASE}/panel`); await s.waitForSelector("text=size özel");
+
 // İkinci tedarikçi: yakıt hariç, daha pahalı teklif (karşılaştırma için)
 const s2 = await register(s2Ctx, "tedarikci", "nakliye");
+const r404t = await s2.goto(targetedUrl); if (r404t.status() !== 404) fail("hedefli talep başka firmaya açık");
 await s2.goto(reqUrl); await s2.fill("#o-p", "52.000"); await s2.fill("#o-l", "2"); await s2.fill("#o-t", "30");
 await s2.click("button:has-text('Teklif ver')"); await s2.locator("p[role=alert]").or(s2.getByText("Teklifiniz iletildi.")).first().waitFor({ timeout: 15000 }).catch(async () => { await s2.screenshot({ path: "/tmp/s2.png", fullPage: true }); fail("2. teklif yanıtı yok"); }); const al = await s2.locator("p[role=alert]").allTextContents(); if (al.length) fail("2. teklif: " + al.join(" / "));
 // 3) Müşteri karşılaştırır ve kabul eder
-await c.reload(); await c.waitForSelector("text=45.000,00 TL"); await c.waitForSelector("text=52.000,00 TL");
+await c.goto(reqUrl); await c.waitForSelector("text=45.000,00 TL"); await c.waitForSelector("text=52.000,00 TL");
 await shot(c, "musteri-teklif-karsilastirma");
 await c.locator("button:has-text('Bu teklifi kabul et')").first().click(); await c.waitForSelector("text=Teklif kabul edildi.");
 await shot(c, "musteri-teklif-kabul");
@@ -61,8 +81,19 @@ await shot(c, "yonetici-paneli");
 if (!(await c.content()).includes("2.250,00 TL")) fail("komisyon %5 = 2.250 TL görünmüyor");
 await c.setViewportSize({ width: 390, height: 844 }); await c.goto(BASE);
 const overflow = await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-if (overflow) fail("mobilde yatay taşma var");
+if (overflow) {
+  const off = await c.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1)
+    .slice(0, 5).map((e) => `${e.tagName}.${String(e.className).slice(0, 60)} r=${Math.round(e.getBoundingClientRect().right)}`));
+  fail("mobilde yatay taşma var: " + off.join(" | "));
+}
 await shot(c, "mobil-ana-sayfa");
+for (const path of ["/makineler", "/makineler/kategori/mini_ekskavator"]) {
+  await c.goto(BASE + path);
+  if (await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`mobilde yatay taşma: ${path}`);
+}
+await c.click("a:has-text('Operatörlü 3,5 ton mini ekskavatör')"); await c.waitForSelector("text=Müsaitlik");
+if (await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail("mobilde yatay taşma: makine detay");
+await shot(c, "mobil-makine-detay");
 const h = await (await fetch(`${BASE}/api/health`)).json(); if (!h.db) fail("health db yok");
 console.log("E2E TAMAM: kayıt → YZ talep → makine → teklif → karşılaştırma → kabul → komisyon → yönetici → mobil");
 await browser.close();

@@ -34,5 +34,8 @@
 | Denetim kayıtları | `audit_log` | |
 | YZ işlem kayıtları | `ai_events` | **maskelenmiş** girdi, çıktı, sağlayıcı, süre, hata |
 
+## 002_catalog
+`machines`: `title`, `description`, `district`, `neighborhood`, `public_listing`, `updated_at`; `companies.about`; `requests`: `target_machine_id`, `target_company_id`, `broadcast` (+ kısıt: broadcast kapalıysa hedef firma zorunlu). Katalog sorguları `src/lib/db/catalog.ts`; herkese açık sorgular iletişim/vergi alanı seçmez (testli).
+
 ## Göç
 `npm run db:migrate` → `schema_migrations` tablosuyla sıralı uygulama. Geri alma yerine ileri yönlü düzeltme göçü (yeni dosya).

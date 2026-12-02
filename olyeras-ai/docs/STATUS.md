@@ -21,6 +21,18 @@
 ### Değişiklikler
 - Kök `tests/test_repo.py`: metin taraması `node_modules`/`.next` hariç (D-012).
 
+## Aşama A: Herkese açık makine kataloğu (2026-12-02) ✅
+### Tamamlanan
+- Sahibinden tarzı karma model (D-013): ilan/arama deneyimi + "Teklif iste"; telefon/e-posta/VKN hiçbir herkese açık sayfada yok.
+- Sayfalar: `/makineler` (arama + filtre: ilçe, müsait tarih aralığı, operatör, min. yıl, min. kapasite, maks. günlük fiyat, sıralama, sayfalama), `/makineler/kategori/[slug]`, `/makine/[id]` (teknik bilgiler, 5 haftalık müsaitlik takvimi, dolu güne uyarı, makineye özel teklif formu, benzer makineler), `/firma/[id]` (filo, tamamlanan iş, değerlendirmeler). Ana sayfa: arama kutusu, kategori vitrini, son eklenen makineler. Panel: ilan başlığı/açıklama/konum/yayın seçeneği, "size özel" talep işareti.
+- Makineye özel talep: "diğer firmalardan da teklif al" kapalıysa talep yalnız ilan sahibine görünür; başka firma göremez ve teklif veremez.
+- SEO: kategori/makine/firma meta etiketleri, `sitemap.xml`, `robots.txt` (canlı dışı ortamda dizine kapalı). Güvenlik: girişte açık yönlendirme engeli (`next` yalnız site içi yol), arama metninde LIKE joker kaçışı.
+- Göç: `002_catalog.sql`.
+### Testler
+- `npm run test:all`: **26 test geçti** (yeni 7 katalog testi: filtreler, yayında olmayan ilan, sıralama, müsaitlik filtresi, başka firmanın makinesine blok engeli, herkese açık veride iletişim/VKN yok, hedefli talep görünürlüğü).
+- `bash scripts/e2e.sh`: geçti; katalog göz atma, filtre, makine sayfası, firma profili, makineden özel talep, başka firmaya 404, mobilde 3 sayfada taşma kontrolü.
+- Test sırasında bulunup düzeltilen: uzun ilan başlığı mobilde kartı taşırıyordu; firma sayfası 24'ten fazla makinede eksik gösterecekti; kapasite "3.5" yerine "3,5".
+
 ## Onay bekleyenler
 | İşlem | Belge |
 |---|---|
@@ -30,7 +42,10 @@
 | Pilot firmalarla iletişim (görüşme metinleri hazır) | SALES_PLAYBOOK, PILOT_PLAN |
 | D-007 şirket/sahiplik, D-009 tanıtım komisyonu | DECISIONS |
 
-## Sonraki adım: Aşama 1.5
+## Sonraki adım
+**Aşama B (onaysız):** fotoğraf yükleme (yerel depolama, boyut/tür sınırı), favoriler, kayıtlı arama + bildirim, platform içi mesajlaşma (maskeleme), panelde müsaitlik takvimi düzenleme.
+
+## Önceki plan: Aşama 1.5
 1. Kurucudan: B-01 (EPATS sonuçları), B-02 (rakip linkleri), B-03, B-04.
 2. Claude (onaysız yapılabilir): P-01 2FA, P-02 rate limit, P-03 CSP, P-04/P-05 iş emri + puantaj + hakediş, P-10 takvim arayüzü.
 3. Onay gelirse: VPS kurulumu ve yayın hazırlığı.

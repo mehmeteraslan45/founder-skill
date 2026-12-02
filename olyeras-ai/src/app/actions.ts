@@ -40,11 +40,14 @@ export async function registerAction(_: FormState, fd: FormData): Promise<FormSt
   redirect("/panel");
 }
 
+/** Açık yönlendirme açığını önler: yalnız site içi göreli yol. */
+function safeNext(n: string): string { return n.startsWith("/") && !n.startsWith("//") && !n.includes("\\") ? n : "/panel"; }
+
 export async function loginAction(_: FormState, fd: FormData): Promise<FormState> {
   const l = await repo.login(String(fd.get("email") ?? ""), String(fd.get("password") ?? ""));
   if (!l) return { error: "E-posta veya şifre hatalı." };
   await setSession(l.token);
-  redirect("/panel");
+  redirect(safeNext(String(fd.get("next") ?? "/panel")));
 }
 
 export async function logoutAction() {
@@ -71,16 +74,18 @@ const RequestSchema = z.object({
   volumeM3: optNum(z.coerce.number().positive().max(1e6)),
   dumpSite: z.string().max(200).optional(), withOperator: z.string().optional(),
   description: z.string().trim().min(3).max(4000), rawText: z.string().max(2000).optional(), aiParsed: z.string().optional(),
+  targetMachineId: optNum(z.coerce.number().int().positive()), broadcast: z.string().optional(),
 });
 
 export async function createRequestAction(_: FormState, fd: FormData): Promise<FormState> {
   const u = await currentUser();
-  if (!u) redirect("/giris?next=/");
+  if (!u) redirect(`/giris?next=${encodeURIComponent(safeNext(String(fd.get("returnTo") ?? "/")))}`);
   const p = RequestSchema.safeParse(Object.fromEntries(fd));
   if (!p.success) return { error: "Talep eksik: tür, konum, başlangıç tarihi ve açıklama zorunlu." };
   let id: number;
   try {
-    id = await repo.createRequest(u, { ...p.data, withOperator: p.data.withOperator === "on", aiParsed: p.data.aiParsed === "1" });
+    id = await repo.createRequest(u, { ...p.data, withOperator: p.data.withOperator === "on", aiParsed: p.data.aiParsed === "1",
+      broadcast: p.data.broadcast === "on" });
   } catch (e) { return { error: e instanceof repo.AuthzError ? e.message : "Talep oluşturulamadı." }; }
   redirect(`/talep/${id}`);
 }
@@ -90,13 +95,15 @@ const MachineSchema = z.object({
   year: optNum(z.coerce.number().int().min(1970).max(2100)),
   capacityValue: optNum(z.coerce.number().positive()),
   capacityUnit: z.string().max(20).optional(), withOperator: z.string().optional(), dailyRate: z.string().optional(),
+  title: z.string().trim().max(120).optional(), description: z.string().trim().max(4000).optional(),
+  district: z.string().trim().max(60).optional(), neighborhood: z.string().trim().max(80).optional(), publicListing: z.string().optional(),
 });
 export async function addMachineAction(_: FormState, fd: FormData): Promise<FormState> {
   const u = await requireUser();
   const p = MachineSchema.safeParse(Object.fromEntries(fd));
   if (!p.success) return { error: "Makine bilgileri hatalı." };
   try {
-    await repo.addMachine(u, { ...p.data, withOperator: p.data.withOperator === "on",
+    await repo.addMachine(u, { ...p.data, withOperator: p.data.withOperator === "on", publicListing: p.data.publicListing === "on",
       dailyRateKurus: p.data.dailyRate ? parseTL(p.data.dailyRate) : null });
   } catch (e) { return { error: e instanceof Error ? e.message : "Hata" }; }
   revalidatePath("/panel");

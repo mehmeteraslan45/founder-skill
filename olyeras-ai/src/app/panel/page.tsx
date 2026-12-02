@@ -36,14 +36,14 @@ export default async function Panel() {
             <ul className="mt-3 divide-y divide-line">{open.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <Link className="font-medium underline" href={`/talep/${r.id}`}>#{r.id} · {r.category_name ?? r.type} · {r.location_text}</Link>
-                <span className="muted">{new Date(r.start_date).toLocaleDateString("tr-TR")}{r.already_offered ? " · teklif verildi" : ""}</span>
+                <span className="muted">{new Date(r.start_date).toLocaleDateString("tr-TR")}{r.targeted_to_me ? " · size özel" : ""}{r.already_offered ? " · teklif verildi" : ""}</span>
               </li>))}</ul>)}
         </section>
         <section className="card space-y-4">
           <h2 className="text-lg font-semibold">Makinelerim ({machines.length})</h2>
           {machines.length > 0 && (
             <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-steel"><tr><th className="py-2">Kategori</th><th>Marka/Model</th><th>Yıl</th><th>Günlük</th></tr></thead>
-              <tbody>{machines.map((m) => <tr key={m.id} className="border-t border-line"><td className="py-2">{m.category}</td><td>{[m.brand, m.model].filter(Boolean).join(" ") || "-"}</td><td>{m.year ?? "-"}</td><td>{m.daily_rate_kurus ? formatTL(BigInt(m.daily_rate_kurus)) : "-"}</td></tr>)}</tbody></table></div>)}
+              <tbody>{machines.map((m) => <tr key={m.id} className="border-t border-line"><td className="py-2"><a className="underline" href={`/makine/${m.id}`}>{m.category}</a></td><td>{[m.brand, m.model].filter(Boolean).join(" ") || "-"}</td><td>{m.year ?? "-"}</td><td>{m.daily_rate_kurus ? formatTL(BigInt(m.daily_rate_kurus)) : "-"}</td></tr>)}</tbody></table></div>)}
           <MachineForm categories={cats} />
         </section>
       </>)}

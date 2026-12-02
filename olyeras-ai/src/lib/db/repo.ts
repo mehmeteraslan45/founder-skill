@@ -56,13 +56,16 @@ export async function listCategories() {
 }
 
 export async function addMachine(u: SessionUser, m: { categoryId: number; brand?: string; model?: string; year?: number;
-  capacityValue?: number; capacityUnit?: string; withOperator: boolean; dailyRateKurus?: bigint | null }) {
+  capacityValue?: number; capacityUnit?: string; withOperator: boolean; dailyRateKurus?: bigint | null;
+  title?: string; description?: string; district?: string; neighborhood?: string; publicListing?: boolean }) {
   if (!u.companyId || u.companyKind === "musteri") throw new AuthzError("Makine yalnız tedarikçi firmalarca eklenebilir");
   const r = await getPool().query(
-    `INSERT INTO machines(company_id, category_id, brand, model, year, capacity_value, capacity_unit, with_operator, daily_rate_kurus)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`,
+    `INSERT INTO machines(company_id, category_id, brand, model, year, capacity_value, capacity_unit, with_operator, daily_rate_kurus,
+       title, description, district, neighborhood, public_listing)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,coalesce(nullif($12,''),'Didim'),$13,$14) RETURNING id`,
     [u.companyId, m.categoryId, m.brand ?? null, m.model ?? null, m.year ?? null, m.capacityValue ?? null, m.capacityUnit ?? null,
-     m.withOperator, m.dailyRateKurus?.toString() ?? null]);
+     m.withOperator, m.dailyRateKurus?.toString() ?? null, m.title || null, m.description || null, m.district ?? "", m.neighborhood || null,
+     m.publicListing ?? true]);
   return Number(r.rows[0].id);
 }
 
@@ -95,15 +98,27 @@ async function assertOwnsMachine(u: SessionUser, machineId: number, c?: PoolClie
 
 export async function createRequest(u: SessionUser, r: { type: "kiralama" | "hafriyat" | "nakliye"; categoryId?: number | null;
   locationText: string; startDate: string; durationDays?: number | null; volumeM3?: number | null; dumpSite?: string | null;
-  withOperator: boolean; description: string; rawText?: string | null; aiParsed?: boolean }) {
+  withOperator: boolean; description: string; rawText?: string | null; aiParsed?: boolean;
+  targetMachineId?: number | null; broadcast?: boolean }) {
   if (!u.companyId) throw new AuthzError("Talep için firma hesabı gerekli");
-  const res = await tx(u.id, (c) => c.query(
-    `INSERT INTO requests(customer_company_id, created_by, type, category_id, location_text, start_date, duration_days, volume_m3,
-       dump_site_text, with_operator, description, raw_text, ai_parsed, offer_deadline)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now() + interval '48 hours') RETURNING id`,
-    [u.companyId, u.id, r.type, r.categoryId ?? null, r.locationText, r.startDate, r.durationDays ?? null, r.volumeM3 ?? null,
-     r.dumpSite ?? null, r.withOperator, r.description, r.rawText ?? null, !!r.aiParsed]));
-  return Number(res.rows[0].id);
+  return tx(u.id, async (c) => {
+    let categoryId = r.categoryId ?? null, targetCompanyId: number | null = null;
+    if (r.targetMachineId) {
+      const m = await c.query(`SELECT company_id, category_id FROM machines WHERE id=$1 AND active AND public_listing`, [r.targetMachineId]);
+      if (!m.rowCount) throw new Error("Makine bulunamadı veya yayında değil");
+      targetCompanyId = Number(m.rows[0].company_id);
+      if (targetCompanyId === u.companyId) throw new AuthzError("Kendi makinenize talep açamazsınız");
+      categoryId = m.rows[0].category_id;
+    }
+    const res = await c.query(
+      `INSERT INTO requests(customer_company_id, created_by, type, category_id, location_text, start_date, duration_days, volume_m3,
+         dump_site_text, with_operator, description, raw_text, ai_parsed, offer_deadline, target_machine_id, target_company_id, broadcast)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13, now() + interval '48 hours', $14, $15, $16) RETURNING id`,
+      [u.companyId, u.id, r.type, categoryId, r.locationText, r.startDate, r.durationDays ?? null, r.volumeM3 ?? null,
+       r.dumpSite ?? null, r.withOperator, r.description, r.rawText ?? null, !!r.aiParsed,
+       r.targetMachineId ?? null, targetCompanyId, targetCompanyId ? (r.broadcast ?? true) : true]);
+    return Number(res.rows[0].id);
+  });
 }
 
 /** Talep görünürlüğü: sahibi, admin veya (açık talepler için) tedarikçiler. */
@@ -116,7 +131,8 @@ export async function getRequest(u: SessionUser, id: number) {
   const row = r.rows[0];
   const isOwner = Number(row.customer_company_id) === u.companyId;
   const isSupplier = u.companyKind === "tedarikci" || u.companyKind === "her_ikisi";
-  if (!(isOwner || u.isAdmin || (isSupplier && ["acik", "teklif_toplaniyor"].includes(row.status)))) throw new AuthzError();
+  const targetedAway = !row.broadcast && Number(row.target_company_id) !== u.companyId;
+  if (!(isOwner || u.isAdmin || (isSupplier && !targetedAway && ["acik", "teklif_toplaniyor"].includes(row.status)))) throw new AuthzError();
   // Tedarikçi, müşterinin firma adını teklif kabul edilene kadar görmez (platform dışı anlaşmayı azaltır)
   if (!isOwner && !u.isAdmin) row.customer_name = "Gizli (teklif kabulünde paylaşılır)";
   return { ...row, isOwner };
@@ -134,18 +150,21 @@ export async function listOpenRequestsForSupplier(u: SessionUser) {
   if (!u.companyId || u.companyKind === "musteri") return [];
   return (await getPool().query(
     `SELECT r.id, r.type, r.status, r.location_text, r.start_date, r.duration_days, r.volume_m3, c.name AS category_name,
+            (r.target_company_id = $1) AS targeted_to_me,
             EXISTS (SELECT 1 FROM offers o WHERE o.request_id=r.id AND o.supplier_company_id=$1) AS already_offered
        FROM requests r LEFT JOIN machine_categories c ON c.id=r.category_id
       WHERE r.status IN ('acik','teklif_toplaniyor') AND r.customer_company_id <> $1
-      ORDER BY r.created_at DESC LIMIT 100`, [u.companyId])).rows;
+        AND (r.broadcast OR r.target_company_id = $1)
+      ORDER BY (r.target_company_id = $1) DESC NULLS LAST, r.created_at DESC LIMIT 100`, [u.companyId])).rows;
 }
 
 export async function submitOffer(u: SessionUser, o: { requestId: number; machineId?: number | null; priceKurus: bigint;
   includesFuel: boolean; includesTransport: boolean; availableFrom: string; leadTimeDays: number; paymentTermDays: number; note?: string }) {
   if (!u.companyId || u.companyKind === "musteri") throw new AuthzError("Teklif yalnız tedarikçilerce verilebilir");
   return tx(u.id, async (c) => {
-    const r = await c.query(`SELECT status, customer_company_id FROM requests WHERE id=$1 FOR UPDATE`, [o.requestId]);
+    const r = await c.query(`SELECT status, customer_company_id, broadcast, target_company_id FROM requests WHERE id=$1 FOR UPDATE`, [o.requestId]);
     if (!r.rowCount) throw new Error("Talep bulunamadı");
+    if (!r.rows[0].broadcast && Number(r.rows[0].target_company_id) !== u.companyId) throw new AuthzError("Bu talep başka bir firmaya özel");
     if (Number(r.rows[0].customer_company_id) === u.companyId) throw new AuthzError("Kendi talebinize teklif veremezsiniz");
     if (!["acik", "teklif_toplaniyor"].includes(r.rows[0].status)) throw new Error("Talep teklife kapalı");
     if (o.machineId) await assertOwnsMachine(u, o.machineId, c);

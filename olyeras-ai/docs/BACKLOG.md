@@ -11,6 +11,13 @@
 - [ ] R-04 Hafriyat atıkları yönetmeliği ve Didim Belediyesi uygulaması (L-08)
 - [ ] G-01 TÜBİTAK 1512 güncel koşullar · G-02 Aydın teknokent · G-03 AB destekleri · G-04 bulut kredileri
 
+## Ürün: Aşama B (katalog etkileşim)
+- [ ] K-01 Makine fotoğrafı yükleme (tür/boyut sınırı, SHA-256, yeniden boyutlandırma)
+- [ ] K-02 Favoriler · K-03 Kayıtlı arama + yeni ilan bildirimi
+- [ ] K-04 Platform içi mesajlaşma (telefon/e-posta/IBAN maskeleme, kötüye kullanım bildirimi)
+- [ ] K-05 Panelde makine düzenleme, yayından kaldırma, müsaitlik bloğu ekleme
+- [ ] K-06 Harita görünümü (Faz C) · K-07 İlan şikâyet/kaldırma süreci (L-01b)
+
 ## Ürün (Faz 1.5 / 2)
 - [ ] P-01 TOTP 2FA (yönetici zorunlu)
 - [ ] P-02 Rate limit (giriş, talep)

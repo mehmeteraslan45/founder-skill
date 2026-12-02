@@ -2,10 +2,11 @@
 import { useActionState } from "react";
 import { loginAction, registerAction } from "@/app/actions";
 
-export function LoginForm() {
+export function LoginForm({ next = "/panel" }: { next?: string }) {
   const [s, a, p] = useActionState(loginAction, undefined);
   return (
     <form action={a} className="card max-w-md space-y-4">
+      <input type="hidden" name="next" value={next} />
       <div><label className="label" htmlFor="email">E-posta</label><input id="email" name="email" type="email" autoComplete="email" required className="input" /></div>
       <div><label className="label" htmlFor="password">Şifre</label><input id="password" name="password" type="password" autoComplete="current-password" required className="input" /></div>
       {s?.error && <p role="alert" className="text-bad">{s.error}</p>}
@@ -14,10 +15,11 @@ export function LoginForm() {
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({ next = "/panel" }: { next?: string }) {
   const [s, a, p] = useActionState(registerAction, undefined);
   return (
     <form action={a} className="card grid gap-4 sm:grid-cols-2">
+      <input type="hidden" name="next" value={next} />
       <div className="sm:col-span-2"><label className="label" htmlFor="legalName">Firma unvanı *</label><input id="legalName" name="legalName" required className="input" /></div>
       <div><label className="label" htmlFor="kind">Hesap türü *</label>
         <select id="kind" name="kind" className="input" defaultValue="musteri">
