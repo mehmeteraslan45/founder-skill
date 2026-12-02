@@ -33,6 +33,19 @@
 - `bash scripts/e2e.sh`: geçti; katalog göz atma, filtre, makine sayfası, firma profili, makineden özel talep, başka firmaya 404, mobilde 3 sayfada taşma kontrolü.
 - Test sırasında bulunup düzeltilen: uzun ilan başlığı mobilde kartı taşırıyordu; firma sayfası 24'ten fazla makinede eksik gösterecekti; kapasite "3.5" yerine "3,5".
 
+## Aşama B + yayın öncesi güvenlik (2026-12-02) ✅
+### Tamamlanan
+- **Fotoğraf:** panelden yükleme/silme (`/panel/makine/[id]`), katalog kartında kapak, makine sayfasında galeri.
+- **Panelde makine yönetimi:** başlık, açıklama, fiyat, yayında/aktif; takvimde gün kapatma/açma (bakım, dış iş).
+- **Favoriler** (`/favoriler`), **kayıtlı arama** (katalogda "Aramayı kaydet", panelde "N yeni" rozeti).
+- **Mesajlaşma:** talep sayfasında tedarikçi soru sorar, müşteri yanıtlar; iletişim bilgisi kabulden önce otomatik gizlenir; panelde okunmamış uyarısı. Müşteri, teklif veren her tedarikçiyle ayrı konuşur (kimlik kabule kadar "Tedarikçi A/B").
+- **Güvenlik:** iki aşamalı doğrulama (`/hesap`, `/giris/dogrulama`), deneme sınırları, CSP, girişte zamanlama dengeleme. Ayrıntı: SECURITY.md.
+- Göç: `003_engagement_security.sql`.
+### Testler
+- `npm run test:all`: **40 test geçti** (yeni: RFC 6238 vektörleri, secret şifreleme/kurcalama, dosya türü tespiti, kayıtlı arama yolu doğrulama, 2FA giriş + tekrar oynatma, deneme sınırı, favori, kayıtlı arama "yeni" sayısı, mesaj maskeleme ve üçüncü firma erişim reddi, fotoğraf yetki/tür/adet, makine ve takvim yetkisi).
+- `bash scripts/e2e.sh`: geçti; gerçek JPEG yükleme + sahte dosya reddi, takvim kapatma, kayıtlı arama, favori, maskeli mesajlaşma, yöneticinin 2FA kurup kodla girişi, kodsuz oturumun yönetici paneline giremediği.
+- Bulunup düzeltilen: yükleme sonrası yönlendirme iç adrese (localhost) gidip oturumu düşürüyordu → göreli yönlendirme; favoriler/firma sayfası büyük katalogda eksik gösterecekti → kimlik/firma filtresi; derleme uyarıları giderildi.
+
 ## Onay bekleyenler
 | İşlem | Belge |
 |---|---|
@@ -43,7 +56,7 @@
 | D-007 şirket/sahiplik, D-009 tanıtım komisyonu | DECISIONS |
 
 ## Sonraki adım
-**Aşama B (onaysız):** fotoğraf yükleme (yerel depolama, boyut/tür sınırı), favoriler, kayıtlı arama + bildirim, platform içi mesajlaşma (maskeleme), panelde müsaitlik takvimi düzenleme.
+**Onaysız sıradakiler:** iş emri + günlük puantaj + hakediş (P-04/P-05), değerlendirme formu (P-07), ilan şikâyet/kaldırma (K-07, L-01b), e-posta bildirimleri (P-09, gönderim sağlayıcısı onaylı). **Onay gerektiren:** canlı test ortamı (VPS + ai.olyeras.com.tr).
 
 ## Önceki plan: Aşama 1.5
 1. Kurucudan: B-01 (EPATS sonuçları), B-02 (rakip linkleri), B-03, B-04.

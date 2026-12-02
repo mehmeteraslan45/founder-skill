@@ -1,29 +1,18 @@
 import Link from "next/link";
-import { z } from "zod";
-import { searchMachines, categoriesWithCounts, districtsWithCounts, type CatalogFilters } from "@/lib/db/catalog";
-import { parseTL } from "@/lib/domain/money";
+import { searchMachines, categoriesWithCounts, districtsWithCounts } from "@/lib/db/catalog";
+import { parseCatalogParams, flatten, type RawParams } from "@/lib/catalogQuery";
+import { SaveSearchButton } from "./EngagementButtons";
+import { currentUser } from "@/lib/session";
+export type { RawParams };
 import { MachineCard } from "./MachineCard";
 
-const Q = z.object({
-  q: z.string().trim().max(80).optional(), district: z.string().trim().max(60).optional(),
-  operator: z.enum(["1", "0"]).optional(), yil: z.coerce.number().int().min(1970).max(2100).optional().catch(undefined),
-  kapasite: z.coerce.number().positive().max(1e5).optional().catch(undefined), fiyat: z.string().max(20).optional(),
-  bas: z.iso.date().optional().catch(undefined), bit: z.iso.date().optional().catch(undefined),
-  sirala: z.enum(["yeni", "fiyat_artan", "fiyat_azalan", "yil"]).optional().catch(undefined),
-  sayfa: z.coerce.number().int().min(1).max(1000).optional().catch(undefined),
-});
-export type RawParams = Record<string, string | string[] | undefined>;
-
 export async function CatalogPage({ params, category }: { params: RawParams; category?: { slug: string; name: string } }) {
-  const flat = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]).filter(([, v]) => v !== "" && v !== undefined));
-  const q = Q.safeParse(flat).data ?? {};
-  let priceMaxKurus: bigint | undefined;
-  try { priceMaxKurus = q.fiyat ? parseTL(q.fiyat) : undefined; } catch { priceMaxKurus = undefined; }
-  const f: CatalogFilters = { q: q.q, category: category?.slug, district: q.district, withOperator: q.operator ? q.operator === "1" : undefined,
-    yearMin: q.yil, capacityMin: q.kapasite, priceMaxKurus, availableFrom: q.bas, availableTo: q.bit ?? q.bas, sort: q.sirala, page: q.sayfa };
-  const [res, cats, districts] = await Promise.all([searchMachines(f), categoriesWithCounts(), districtsWithCounts()]);
+  const flat = flatten(params);
+  const justSaved = flat.kaydedildi === "1"; delete flat.kaydedildi;
+  const { q, filters: f } = parseCatalogParams(params, category?.slug);
+  const [res, cats, districts, u] = await Promise.all([searchMachines(f), categoriesWithCounts(), districtsWithCounts(), currentUser()]);
   const base = category ? `/makineler/kategori/${category.slug}` : "/makineler";
-  const pageHref = (n: number) => { const sp = new URLSearchParams(flat as Record<string, string>); sp.set("sayfa", String(n)); return `${base}?${sp}`; };
+  const pageHref = (n: number) => { const sp = new URLSearchParams(flat); sp.set("sayfa", String(n)); return `${base}?${sp}`; };
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -31,9 +20,11 @@ export async function CatalogPage({ params, category }: { params: RawParams; cat
       <nav aria-label="Konum" className="muted"><Link href="/" className="underline">Ana sayfa</Link> / <Link href="/makineler" className="underline">Makineler</Link>{category && <> / {category.name}</>}</nav>
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h1 className="text-2xl font-bold sm:text-3xl">{category ? `Kiralık ${category.name}` : "Kiralık iş makineleri"}</h1>
-        <p className="muted" aria-live="polite">{res.total} makine</p>
+        <div className="flex items-center gap-3"><p className="muted" aria-live="polite">{res.total} makine</p>
+          {u && <SaveSearchButton path={`${base}${Object.keys(flat).filter((k) => k !== "sayfa").length ? "?" + new URLSearchParams(Object.fromEntries(Object.entries(flat).filter(([k]) => k !== "sayfa"))) : ""}`} label={category ? `Kiralık ${category.name}${q.district ? " · " + q.district : ""}` : q.q ? `"${q.q}"` : "Tüm makineler"} />}</div>
       </div>
 
+      {justSaved && <p role="status" className="card border-ok p-3 text-ok">Arama kaydedildi. Yeni ilanlar panelinizde "yeni" olarak görünecek.</p>}
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
         <aside className="space-y-4">
           <form method="get" action={base} className="card space-y-3 p-4" role="search" aria-label="Makine filtreleri">

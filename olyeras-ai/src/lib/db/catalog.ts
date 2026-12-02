@@ -2,7 +2,7 @@
 import { getPool } from "./pool";
 
 export interface CatalogFilters {
-  q?: string; category?: string; companyId?: number; pageSize?: number; district?: string; withOperator?: boolean;
+  q?: string; category?: string; companyId?: number; pageSize?: number; ids?: number[]; district?: string; withOperator?: boolean;
   yearMin?: number; capacityMin?: number; priceMaxKurus?: bigint;
   availableFrom?: string; availableTo?: string;   // YYYY-MM-DD, [from, to] gün dahil
   sort?: "yeni" | "fiyat_artan" | "fiyat_azalan" | "yil";
@@ -15,7 +15,7 @@ export interface CatalogItem {
   capacity_value: string | null; capacity_unit: string | null; with_operator: boolean;
   daily_rate_kurus: string | null; district: string; neighborhood: string | null;
   category_slug: string; category_name: string; company_id: number; company_name: string;
-  company_verified: boolean; review_avg: string | null; review_count: number;
+  company_verified: boolean; review_avg: string | null; review_count: number; photo: string | null;
 }
 
 const SORTS: Record<NonNullable<CatalogFilters["sort"]>, string> = {
@@ -36,6 +36,7 @@ export async function searchMachines(f: CatalogFilters): Promise<{ items: Catalo
   }
   if (f.category) where.push(`c.slug = ${p(f.category)}`);
   if (f.companyId) where.push(`m.company_id = ${p(f.companyId)}`);
+  if (f.ids) where.push(`m.id = ANY(${p(f.ids)}::bigint[])`);
   if (f.district) where.push(`m.district ILIKE ${p(f.district)}`);
   if (f.withOperator !== undefined) where.push(`m.with_operator = ${p(f.withOperator)}`);
   if (f.yearMin) where.push(`m.year >= ${p(f.yearMin)}`);
@@ -58,7 +59,8 @@ export async function searchMachines(f: CatalogFilters): Promise<{ items: Catalo
             m.district, m.neighborhood, c.slug AS category_slug, c.name AS category_name,
             co.id AS company_id, co.legal_name AS company_name, (co.verified_at IS NOT NULL) AS company_verified,
             (SELECT round(avg(score),1) FROM reviews rv WHERE rv.to_company_id = co.id) AS review_avg,
-            (SELECT count(*)::int FROM reviews rv WHERE rv.to_company_id = co.id) AS review_count
+            (SELECT count(*)::int FROM reviews rv WHERE rv.to_company_id = co.id) AS review_count,
+            (SELECT p.storage_key FROM machine_photos p WHERE p.machine_id = m.id ORDER BY p.sort, p.id LIMIT 1) AS photo
        ${base} ORDER BY ${SORTS[f.sort ?? "yeni"]} LIMIT ${size} OFFSET ${(page - 1) * size}`, args)).rows;
   return { items: items.map((r) => ({ ...r, id: Number(r.id), company_id: Number(r.company_id) })), total, page, pages };
 }

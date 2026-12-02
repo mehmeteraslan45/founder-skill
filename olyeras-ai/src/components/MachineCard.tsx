@@ -10,8 +10,9 @@ export function machineTitle(m: { title: string | null; brand: string | null; mo
 export function MachineCard({ m }: { m: CatalogItem }) {
   return (
     <li className="card flex min-w-0 flex-col gap-3 p-4 transition hover:border-ink">
+      {m.photo && <img src={`/foto/${m.photo}`} alt="" loading="lazy" className="-mx-4 -mt-4 aspect-[4/3] w-[calc(100%+2rem)] max-w-none rounded-t-xl object-cover" />}
       <div className="flex items-start gap-3">
-        <CategoryIcon slug={m.category_slug} />
+        {!m.photo && <CategoryIcon slug={m.category_slug} />}
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium uppercase tracking-wide text-steel">{m.category_name}</p>
           <h3 className="line-clamp-2 font-semibold leading-snug"><Link href={`/makine/${m.id}`} className="after:absolute after:inset-0 hover:underline">{machineTitle(m)}</Link></h3>

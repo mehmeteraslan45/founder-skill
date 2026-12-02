@@ -12,16 +12,15 @@
 - [ ] G-01 TÜBİTAK 1512 güncel koşullar · G-02 Aydın teknokent · G-03 AB destekleri · G-04 bulut kredileri
 
 ## Ürün: Aşama B (katalog etkileşim)
-- [ ] K-01 Makine fotoğrafı yükleme (tür/boyut sınırı, SHA-256, yeniden boyutlandırma)
-- [ ] K-02 Favoriler · K-03 Kayıtlı arama + yeni ilan bildirimi
-- [ ] K-04 Platform içi mesajlaşma (telefon/e-posta/IBAN maskeleme, kötüye kullanım bildirimi)
-- [ ] K-05 Panelde makine düzenleme, yayından kaldırma, müsaitlik bloğu ekleme
+- [x] K-01 Fotoğraf yükleme (yeniden boyutlandırma yok: K-01b)
+- [x] K-02 Favoriler · [x] K-03 Kayıtlı arama (uygulama içi "yeni" rozeti; e-posta bildirimi P-09)
+- [x] K-04 Mesajlaşma (maskeleme) · [ ] K-04b kötüye kullanım bildirimi
+- [x] K-05 Makine düzenleme, yayından kaldırma, müsaitlik bloğu
+- [ ] K-01b Fotoğraf küçültme/EXIF konum temizleme (kişisel veri: konum meta verisi) **öncelikli**
 - [ ] K-06 Harita görünümü (Faz C) · K-07 İlan şikâyet/kaldırma süreci (L-01b)
 
 ## Ürün (Faz 1.5 / 2)
-- [ ] P-01 TOTP 2FA (yönetici zorunlu)
-- [ ] P-02 Rate limit (giriş, talep)
-- [ ] P-03 CSP başlığı
+- [x] P-01 TOTP 2FA · [x] P-02 Deneme sınırı · [x] P-03 CSP (nonce: P-03b)
 - [ ] P-04 İş emri ekranı + günlük puantaj (müşteri onaylı)
 - [ ] P-05 Hakediş hesaplama (puantajdan) + komisyon faturası taslağı
 - [ ] P-06 Belge yükleme (nesne deposu, SHA-256) + yönetici doğrulama ekranı

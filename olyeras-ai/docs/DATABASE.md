@@ -37,5 +37,8 @@
 ## 002_catalog
 `machines`: `title`, `description`, `district`, `neighborhood`, `public_listing`, `updated_at`; `companies.about`; `requests`: `target_machine_id`, `target_company_id`, `broadcast` (+ kısıt: broadcast kapalıysa hedef firma zorunlu). Katalog sorguları `src/lib/db/catalog.ts`; herkese açık sorgular iletişim/vergi alanı seçmez (testli).
 
+## 003_engagement_security
+`machine_photos`, `favorites`, `saved_searches` (yol yalnız `/makineler...`), `message_threads` (talep+tedarikçi tekil), `messages` (`masked` işareti), `users.totp_enabled_at`, `sessions.mfa_pending`, `totp_used` (tekrar oynatma engeli), `rate_limits`.
+
 ## Göç
 `npm run db:migrate` → `schema_migrations` tablosuyla sıralı uygulama. Geri alma yerine ileri yönlü düzeltme göçü (yeni dosya).

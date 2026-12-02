@@ -7,6 +7,8 @@ import { formatTL } from "@/lib/domain/money";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { MachineCard, machineTitle } from "@/components/MachineCard";
 import { MachineRequestForm } from "@/components/MachineRequestForm";
+import { FavoriteButton } from "@/components/EngagementButtons";
+import { listPhotos, isFavorite } from "@/lib/db/engagement";
 
 export const dynamic = "force-dynamic";
 async function load(id: string) { const n = Number(id); return Number.isInteger(n) && n > 0 ? getMachinePublic(n) : null; }
@@ -20,7 +22,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { id } = await params;
   const m = await load(id);
   if (!m) notFound();
-  const [busy, u, similar] = await Promise.all([busyDays(m.id, 35), currentUser(), searchMachines({ category: m.category_slug })]);
+  const [busy, u, similar, photos] = await Promise.all([busyDays(m.id, 35), currentUser(), searchMachines({ category: m.category_slug }), listPhotos(m.id)]);
+  const fav = await isFavorite(u, m.id);
   const own = u?.companyId === m.company_id;
   const days = Array.from({ length: 35 }, (_, i) => new Date(Date.now() + i * 86400000).toISOString().slice(0, 10));
   const specs = Object.entries((m.specs ?? {}) as Record<string, unknown>);
@@ -40,9 +43,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             <div>
               <h1 className="text-2xl font-bold sm:text-3xl">{machineTitle(m)}</h1>
               <p className="muted">{m.category_name} · {m.district} · ilan güncelleme {new Date(m.updated_at).toLocaleDateString("tr-TR")}</p>
+              <div className="mt-2"><FavoriteButton machineId={m.id} active={fav} back={`/makine/${m.id}`} /></div>
               <p className="mt-2 text-xl font-bold">{m.daily_rate_kurus ? <>{formatTL(BigInt(m.daily_rate_kurus))} <span className="text-sm font-normal text-steel">/ gün, firmanın liste fiyatı, KDV hariç</span></> : "Fiyat teklif ile"}</p>
             </div>
           </header>
+          {photos.length > 0 && (
+            <section aria-label="Fotoğraflar" className="space-y-2">
+              <img src={`/foto/${photos[0].storage_key}`} alt={`${machineTitle(m)} fotoğrafı`} className="aspect-[16/10] w-full rounded-xl border border-line object-cover" />
+              {photos.length > 1 && <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6">{photos.slice(1).map((p, i) => (
+                <li key={p.id}><a href={`/foto/${p.storage_key}`} target="_blank" rel="noopener"><img src={`/foto/${p.storage_key}`} alt={`Fotoğraf ${i + 2}`} loading="lazy" className="aspect-square w-full rounded-lg object-cover" /></a></li>))}</ul>}
+            </section>)}
           <section className="card" aria-labelledby="ozellik"><h2 id="ozellik" className="mb-3 font-semibold">Teknik bilgiler</h2>
             <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">{rows.filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-3 border-b border-line py-1.5 text-sm"><dt className="text-steel">{k}</dt><dd className="text-right font-medium">{v}</dd></div>))}</dl>

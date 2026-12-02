@@ -2,6 +2,7 @@
 import type { PoolClient } from "pg";
 import { getPool, tx } from "./pool";
 import { hashPassword, verifyPassword, newSessionToken, sha256, SESSION_DAYS } from "../auth";
+import { newTotpSecret, verifyTotp, encryptSecret, decryptSecret, otpauthUri } from "../security/totp";
 import { calcCommission } from "../domain/money";
 import { assertTransition, type RequestStatus } from "../domain/status";
 
@@ -27,13 +28,66 @@ export async function registerCompany(input: {
   });
 }
 
-export async function login(email: string, password: string): Promise<{ token: string; userId: number } | null> {
-  const r = await getPool().query(`SELECT id, password_hash FROM users WHERE email = lower($1)`, [email]);
-  if (!r.rowCount || !verifyPassword(password, r.rows[0].password_hash)) return null;
+// Kullanıcı yoksa da aynı maliyette doğrulama yap (zamanlama ile e-posta keşfini zorlaştırır)
+const DUMMY_HASH = hashPassword("zamanlama-dengeleme-sifresi");
+
+/** 2FA açıksa oturum "mfa_pending" açılır; kod doğrulanana kadar kullanıcı oturumu sayılmaz. */
+export async function login(email: string, password: string): Promise<{ token: string; userId: number; mfa: boolean } | null> {
+  const r = await getPool().query(`SELECT id, password_hash, totp_enabled_at FROM users WHERE email = lower($1)`, [email]);
+  if (!r.rowCount) { verifyPassword(password, DUMMY_HASH); return null; }
+  if (!verifyPassword(password, r.rows[0].password_hash)) return null;
+  const mfa = !!r.rows[0].totp_enabled_at;
   const { token, hash } = newSessionToken();
-  await getPool().query(`INSERT INTO sessions(token_hash,user_id,expires_at) VALUES ($1,$2, now() + ($3 || ' days')::interval)`,
-    [hash, r.rows[0].id, String(SESSION_DAYS)]);
-  return { token, userId: Number(r.rows[0].id) };
+  await getPool().query(`INSERT INTO sessions(token_hash,user_id,expires_at,mfa_pending) VALUES ($1,$2, now() + ($3 || ' days')::interval, $4)`,
+    [hash, r.rows[0].id, mfa ? "0.0035" : String(SESSION_DAYS), mfa]); // bekleyen oturum ≈5 dk
+  return { token, userId: Number(r.rows[0].id), mfa };
+}
+
+async function consumeTotp(userId: number, encSecret: string, code: string): Promise<boolean> {
+  const step = verifyTotp(decryptSecret(encSecret), code.replace(/\s/g, ""));
+  if (step === null) return false;
+  const ins = await getPool().query(`INSERT INTO totp_used(user_id, step) VALUES ($1,$2) ON CONFLICT DO NOTHING`, [userId, step]);
+  await getPool().query(`DELETE FROM totp_used WHERE user_id=$1 AND step < $2`, [userId, step - 10]);
+  return !!ins.rowCount; // aynı kod ikinci kez kullanılamaz
+}
+
+/** Bekleyen oturumu kodla tamamlar: eski token silinir, yeni tam oturum verilir (oturum sabitleme önlemi). */
+export async function completeMfa(pendingToken: string, code: string): Promise<{ token: string } | null> {
+  const r = await getPool().query(`SELECT s.user_id, u.totp_secret FROM sessions s JOIN users u ON u.id=s.user_id
+                                   WHERE s.token_hash=$1 AND s.mfa_pending AND s.expires_at > now()`, [sha256(pendingToken)]);
+  if (!r.rowCount || !r.rows[0].totp_secret) return null;
+  if (!(await consumeTotp(Number(r.rows[0].user_id), r.rows[0].totp_secret, code))) return null;
+  await getPool().query(`DELETE FROM sessions WHERE token_hash=$1`, [sha256(pendingToken)]);
+  const { token, hash } = newSessionToken();
+  await getPool().query(`INSERT INTO sessions(token_hash,user_id,expires_at) VALUES ($1,$2, now() + ($3 || ' days')::interval)`, [hash, r.rows[0].user_id, String(SESSION_DAYS)]);
+  return { token };
+}
+export async function hasPendingMfa(token: string | undefined) {
+  if (!token) return false;
+  return !!(await getPool().query(`SELECT 1 FROM sessions WHERE token_hash=$1 AND mfa_pending AND expires_at > now()`, [sha256(token)])).rowCount;
+}
+/** Kurulum: yeni secret üretir (henüz etkin değil). */
+export async function beginTotpSetup(u: SessionUser) {
+  const secret = newTotpSecret();
+  await getPool().query(`UPDATE users SET totp_secret=$2, totp_enabled_at=NULL WHERE id=$1 AND totp_enabled_at IS NULL`, [u.id, encryptSecret(secret)]);
+  return { secret, uri: otpauthUri(secret, u.email) };
+}
+export async function confirmTotpSetup(u: SessionUser, code: string) {
+  const r = await getPool().query(`SELECT totp_secret, totp_enabled_at FROM users WHERE id=$1`, [u.id]);
+  if (!r.rows[0]?.totp_secret || r.rows[0].totp_enabled_at) return false;
+  if (!(await consumeTotp(u.id, r.rows[0].totp_secret, code))) return false;
+  await getPool().query(`UPDATE users SET totp_enabled_at=now() WHERE id=$1`, [u.id]);
+  await getPool().query(`DELETE FROM sessions WHERE user_id=$1 AND mfa_pending`, [u.id]);
+  return true;
+}
+export async function disableTotp(u: SessionUser, code: string) {
+  const r = await getPool().query(`SELECT totp_secret, totp_enabled_at FROM users WHERE id=$1`, [u.id]);
+  if (!r.rows[0]?.totp_enabled_at || !(await consumeTotp(u.id, r.rows[0].totp_secret, code))) return false;
+  await getPool().query(`UPDATE users SET totp_secret=NULL, totp_enabled_at=NULL WHERE id=$1`, [u.id]);
+  return true;
+}
+export async function totpEnabled(u: SessionUser) {
+  return !!(await getPool().query(`SELECT 1 FROM users WHERE id=$1 AND totp_enabled_at IS NOT NULL`, [u.id])).rowCount;
 }
 export async function logout(token: string) { await getPool().query(`DELETE FROM sessions WHERE token_hash=$1`, [sha256(token)]); }
 
@@ -44,7 +98,7 @@ export async function userFromToken(token: string | undefined): Promise<SessionU
        FROM sessions s JOIN users u ON u.id = s.user_id
        LEFT JOIN company_members m ON m.user_id = u.id
        LEFT JOIN companies c ON c.id = m.company_id
-      WHERE s.token_hash = $1 AND s.expires_at > now() LIMIT 1`, [sha256(token)]);
+      WHERE s.token_hash = $1 AND s.expires_at > now() AND NOT s.mfa_pending LIMIT 1`, [sha256(token)]);
   if (!r.rowCount) return null;
   const x = r.rows[0];
   return { id: Number(x.id), fullName: x.full_name, email: x.email, isAdmin: x.is_admin,
@@ -245,6 +299,7 @@ export async function logAiEvent(e: { userId: number | null; task: string; provi
 
 export async function adminOverview(u: SessionUser) {
   if (!u.isAdmin) throw new AuthzError("Yalnız yönetici");
+  if (process.env.APP_ENV === "production" && !(await totpEnabled(u))) throw new AuthzError("Yönetici paneli için iki aşamalı doğrulama zorunlu");
   const p = getPool();
   const [k, reqs, comms] = await Promise.all([
     p.query(`SELECT (SELECT count(*) FROM companies)::int AS companies,
