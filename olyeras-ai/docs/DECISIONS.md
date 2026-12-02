@@ -12,6 +12,9 @@
 | D-009 | - | İlk 20 tedarikçiye ilk 3 işte %3 tanıtım oranı | Erken benimseme | Öneri, onay bekliyor |
 | D-010 | 2026-12-02 | YZ MVP'de kural tabanlı; harici LLM onayla | Maliyet sıfır, KVKK aktarımı yok, deterministik test | Kesin (Faz 2'de yeniden) |
 | D-011 | 2026-12-02 | Marka başvurusu önerisi: kelime markası 9+35+42; 37/39 yok | Platform 37/39 hizmetini kendisi sunmuyor | Öneri, onay bekliyor |
+| D-016 | 2026-12-02 | Alan adları olyerasai.com (ana) + olyerasai.com.tr (301), Natro; kimlik v2: lacivert/siyah/beyaz/elektrik mavisi; slogan "Geleceği Birlikte Kodluyoruz." | Kurucu talimatı | Kesin |
+| D-017 | 2026-12-02 | Kurumsal site `/` (TR) ve `/en`; uygulama ana sayfası `/kiralama`; TR ve EN için ayrı kök yerleşim (doğru `html lang`) | SEO + erişilebilirlik | Kesin |
+| D-018 | 2026-12-02 | Yayın: tek VPS + Docker Compose (uygulama + PG + Caddy otomatik HTTPS) | Düşük maliyet, veri yeri kontrolü, fotoğraf diski kalıcı | Öneri, sunucu onayı bekliyor |
 | D-014 | 2026-12-02 | Fotoğraflar yerel diskte (`UPLOAD_DIR`), SHA-256 adla; canlıda kalıcı disk, büyüyünce nesne deposu | Ücretsiz, bağımlılık yok | Kesin (pilot) |
 | D-015 | 2026-12-02 | 2FA ve deneme sınırı harici servis/kütüphane olmadan (node:crypto + PostgreSQL) | Maliyet sıfır, denetlenebilir; RFC vektörleriyle testli | Kesin |
 | D-013 | 2026-12-02 | Sahibinden tarzı karma model: herkese açık katalog + teklif iste; iletişim bilgisi kabulde açılır; ilan ücreti/doping pilotta yok | Komisyon modelini korur (R-01), arz tarafını görünür kılar | Kesin |

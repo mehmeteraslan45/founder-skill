@@ -1,5 +1,7 @@
 # OLYERAS AI
 
+*Geleceği Birlikte Kodluyoruz.* · olyerasai.com · info@olyeras.com
+
 Yapay zekâ destekli iş makinesi kiralama, hafriyat, nakliye ve inşaat satınalma platformu. Pilot: Didim.
 Durum: **yerel prototip (MVP v0.1)**, canlı değil. Ayrıntı: `docs/STATUS.md`.
 
@@ -21,10 +23,13 @@ bash scripts/e2e.sh   # üretim derlemesi + tarayıcı uçtan uca akış
 ```
 
 ## Sayfalar
-`/` talep + arama + vitrin · `/makineler` katalog ve filtreler · `/makineler/kategori/[slug]` · `/makine/[id]` · `/firma/[id]` · `/favoriler` · `/panel` · `/panel/makine/[id]` · `/talep/[id]` (teklifler + mesajlar) · `/hesap` (2FA) · `/admin`
+`/` kurumsal site (TR) · `/en` (EN) · `/kiralama` talep + arama + vitrin · `/makineler` katalog ve filtreler · `/makineler/kategori/[slug]` · `/makine/[id]` · `/firma/[id]` · `/favoriler` · `/panel` · `/panel/makine/[id]` · `/talep/[id]` (teklifler + mesajlar) · `/hesap` (2FA) · `/admin`
 
 ## MVP kapsamı
 Firma üyeliği · makine kaydı · müsaitlik (blok + rezervasyon çakışma engeli) · kiralama/hafriyat/nakliye talebi · YZ destekli talep analizi (kural tabanlı, sağlayıcıdan bağımsız) · teklif toplama · açıklanabilir teklif karşılaştırma + anormal fiyat uyarısı · talep/iş durumu takibi · komisyon tahakkuku · yönetici paneli.
+
+## Yayın
+`docs/DEPLOYMENT.md`: Docker (`Dockerfile`, `docker-compose.prod.yml`, `deploy/Caddyfile`), Natro DNS kayıtları, kontrol listesi.
 
 ## Yapı
 ```

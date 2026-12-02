@@ -11,7 +11,9 @@ import { parseTL } from "@/lib/domain/money";
 const run = process.env.DATABASE_URL ? describe : describe.skip;
 const S = Date.now(); const pw = "etkilesim-sifre-123";
 process.env.UPLOAD_DIR = mkdtempSync(path.join(tmpdir(), "oai-up-"));
-const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(String(S))]);
+// Geçerli en küçük JPEG yapısı: SOI + APP0 + SOS(+veri) ; benzersizlik için APP0 içinde zaman damgası
+const app0 = (t: string) => { const p = Buffer.from(t); const h = Buffer.from([0xff, 0xe0, 0, 0]); h.writeUInt16BE(p.length + 2, 2); return Buffer.concat([h, p]); };
+const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8]), app0(`JFIF${S}`), Buffer.from([0xff, 0xda, 0x00, 0x02, 0x11, 0xff, 0xd9])]);
 
 run("etkileşim + güvenlik", () => {
   let cust: repo.SessionUser, supA: repo.SessionUser, supB: repo.SessionUser, mA: number, rid: number;
@@ -106,8 +108,8 @@ run("etkileşim + güvenlik", () => {
     expect(await eng.publicPhotoFile(key)).toBeNull();                                  // yayından kalkınca herkese kapalı
     expect(await eng.publicPhotoFile(key, supA.companyId)).not.toBeNull();             // sahibi görür
     await eng.updateMachine(supA, mA, { publicListing: true });
-    for (let i = 1; i < 8; i++) await eng.addPhoto(supA, mA, Buffer.concat([JPEG, Buffer.from([i])]));
-    await expect(eng.addPhoto(supA, mA, Buffer.concat([JPEG, Buffer.from([99])]))).rejects.toThrow(/en fazla 8/);
+    for (let i = 1; i < 8; i++) await eng.addPhoto(supA, mA, Buffer.concat([Buffer.from([0xff, 0xd8]), app0(`JFIF${S}-${i}`), Buffer.from([0xff, 0xda, 0x00, 0x02, 0x11, 0xff, 0xd9])]));
+    await expect(eng.addPhoto(supA, mA, Buffer.concat([Buffer.from([0xff, 0xd8]), app0(`JFIF${S}-99`), Buffer.from([0xff, 0xda, 0x00, 0x02, 0x11, 0xff, 0xd9])]))).rejects.toThrow(/en fazla 8/);
     const pid = (await eng.listPhotos(mA))[0].id;
     await expect(eng.deletePhoto(supB, pid)).rejects.toThrow(repo.AuthzError);
     await eng.deletePhoto(supA, pid);

@@ -3,7 +3,7 @@
 > **Hedefler garanti değildir.** Kurucunun çevresi potansiyeldir; kayıtlı müşteri değildir. Gerçek firmalarla iletişim, yayına alma ve sözleşme imzası **onay gerektirir** (CLAUDE.md §4).
 
 ## Ön koşullar (Gün 0, onaylar)
-1. Canlı ortam: ai.olyeras.com.tr + barındırma (ARCHITECTURE §4) → **onay**.
+1. Canlı ortam: olyerasai.com + barındırma (ARCHITECTURE §4) → **onay**.
 2. Avukat: kullanıcı sözleşmesi, hizmet sağlayıcı sözleşmesi, KVKK aydınlatma metni → **onay/harcama**.
 3. Mali müşavir: komisyon faturası nasıl kesilecek (şahıs/şirket) → **onay**.
 4. İşveren çıkar çatışması kontrol listesi (LEGAL_CHECKLIST) tamamlandı.

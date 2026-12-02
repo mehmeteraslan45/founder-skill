@@ -46,17 +46,26 @@
 - `bash scripts/e2e.sh`: geçti; gerçek JPEG yükleme + sahte dosya reddi, takvim kapatma, kayıtlı arama, favori, maskeli mesajlaşma, yöneticinin 2FA kurup kodla girişi, kodsuz oturumun yönetici paneline giremediği.
 - Bulunup düzeltilen: yükleme sonrası yönlendirme iç adrese (localhost) gidip oturumu düşürüyordu → göreli yönlendirme; favoriler/firma sayfası büyük katalogda eksik gösterecekti → kimlik/firma filtresi; derleme uyarıları giderildi.
 
+## Kurumsal site + yayın paketi (2026-12-02) ✅
+- Kurumsal ana sayfa `/` (TR) ve `/en` (EN): hero + slogan, 8 platform (dürüst durum etiketleri), nasıl çalışır, ilkeler, pilot çağrısı, info@olyeras.com. Sahte müşteri/istatistik yok.
+- Kimlik v2: lacivert/siyah/beyaz/elektrik mavisi; kontrastlar ölçüldü. Logo ve favicon güncellendi. Uygulama ana sayfası `/kiralama`'ya taşındı.
+- SEO: TR/EN ayrı kök yerleşim (`html lang`), hreflang, canonical, Open Graph, sitemap (olyerasai.com), robots (yalnız canlıda açık).
+- KVKK aydınlatma metni **taslağı** (`/kvkk`, "taslak" uyarılı).
+- Fotoğraf yüklemede EXIF/XMP/IPTC (GPS) temizliği (3 yeni test).
+- Yayın paketi: `Dockerfile` (standalone, root olmayan kullanıcı, sağlık kontrolü, açılışta göç), `docker-compose.prod.yml` (PG dışarı kapalı), `deploy/Caddyfile` (HTTPS + .com.tr/www 301), `scripts/backup.sh`, `docs/DEPLOYMENT.md` (Natro DNS).
+- **Doğrulama:** imaj bu ortamda derlendi ve üretim kipinde çalıştırıldı (vekil için geçici Dockerfile kopyası kullanıldı; üretim dosyası değişmedi). Testler 43/43, E2E geçti (TR/EN, lang, CSP, iletişim, mobil taşma dahil).
+
 ## Onay bekleyenler
 | İşlem | Belge |
 |---|---|
 | Marka başvurusu OLYERAS AI (9+35+42, ≈15.800 TL harç) | TRADEMARK_APPLICATION |
 | Avukat + mali müşavir teklifleri | LEGAL_CHECKLIST, COSTS |
-| Barındırma (VPS) + ai.olyeras.com.tr DNS kaydı + canlı yayın | ARCHITECTURE §4 |
+| Barındırma (VPS) + olyerasai.com DNS kaydı + canlı yayın | ARCHITECTURE §4 |
 | Pilot firmalarla iletişim (görüşme metinleri hazır) | SALES_PLAYBOOK, PILOT_PLAN |
 | D-007 şirket/sahiplik, D-009 tanıtım komisyonu | DECISIONS |
 
 ## Sonraki adım
-**Onaysız sıradakiler:** iş emri + günlük puantaj + hakediş (P-04/P-05), değerlendirme formu (P-07), ilan şikâyet/kaldırma (K-07, L-01b), e-posta bildirimleri (P-09, gönderim sağlayıcısı onaylı). **Onay gerektiren:** canlı test ortamı (VPS + ai.olyeras.com.tr).
+**Onaysız sıradakiler:** iş emri + günlük puantaj + hakediş (P-04/P-05), değerlendirme formu (P-07), ilan şikâyet/kaldırma (K-07, L-01b), e-posta bildirimleri (P-09, gönderim sağlayıcısı onaylı). **Onay gerektiren:** canlı test ortamı (VPS + olyerasai.com).
 
 ## Önceki plan: Aşama 1.5
 1. Kurucudan: B-01 (EPATS sonuçları), B-02 (rakip linkleri), B-03, B-04.

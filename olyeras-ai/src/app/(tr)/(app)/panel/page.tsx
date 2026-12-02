@@ -37,7 +37,7 @@ export default async function Panel() {
         </section>)}
       {customer && (
         <section className="card">
-          <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Taleplerim</h2><Link href="/" className="btn">Yeni talep</Link></div>
+          <div className="flex items-center justify-between"><h2 className="text-lg font-semibold">Taleplerim</h2><Link href="/kiralama" className="btn">Yeni talep</Link></div>
           {mine.length === 0 ? <p className="muted mt-3">Henüz talep yok.</p> : (
             <ul className="mt-3 divide-y divide-line">{mine.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3">

@@ -20,6 +20,7 @@ const securityHeaders = [
 ];
 const config: NextConfig = {
   poweredByHeader: false,
+  output: "standalone",          // Docker imajı için yalın sunucu paketi
   serverExternalPackages: ["pg"],
   async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; },
 };

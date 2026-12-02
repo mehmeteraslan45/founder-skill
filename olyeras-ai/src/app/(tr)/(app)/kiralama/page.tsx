@@ -7,6 +7,7 @@ import { CategoryIcon } from "@/components/CategoryIcon";
 import { MachineCard } from "@/components/MachineCard";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "İş makinesi kiralama ve hafriyat teklifleri", alternates: { canonical: "/kiralama" } };
 
 export default async function Home() {
   const [cats, counts, latest, u] = await Promise.all([listCategories(), categoriesWithCounts(), searchMachines({ pageSize: 6 }), currentUser()]);

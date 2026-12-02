@@ -10,6 +10,7 @@ export async function Header() {
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3" aria-label="Ana menü">
         <Link href="/" aria-label="OLYERAS AI ana sayfa"><Logo /></Link>
         <div className="flex flex-wrap items-center justify-end gap-2 text-sm">
+          <Link className="btn-ghost" href="/kiralama">Talep</Link>
           <Link className="btn-ghost" href="/makineler">Makineler</Link>
           {u ? (<>
             <Link className="btn-ghost" href="/panel">Panel</Link>

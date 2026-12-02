@@ -1,0 +1,11 @@
+# Ana alan adı: olyerasai.com. .com.tr ve www adresleri kalıcı (301) yönlendirilir. Sertifikalar otomatik.
+olyerasai.com {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	request_body max_size 25MB
+	reverse_proxy app:3000
+	# Caddy istemci IP'sini X-Forwarded-For'a kendisi yazar; dışarıdan gelen başlığa güvenmez (deneme sınırı için önemli).
+}
+www.olyerasai.com, olyerasai.com.tr, www.olyerasai.com.tr {
+	redir https://olyerasai.com{uri} permanent
+}

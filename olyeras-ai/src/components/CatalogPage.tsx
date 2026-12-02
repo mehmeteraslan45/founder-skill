@@ -56,7 +56,7 @@ export async function CatalogPage({ params, category }: { params: RawParams; cat
             <div className="card text-center">
               <p className="font-semibold">Bu kriterlere uygun makine bulunamadı.</p>
               <p className="muted mt-1">Talebinizi yazın; bölgedeki firmalar size teklif göndersin.</p>
-              <Link href="/" className="btn mt-4">Talep oluştur</Link>
+              <Link href="/kiralama" className="btn mt-4">Talep oluştur</Link>
             </div>
           ) : (
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&>li]:relative">{res.items.map((m) => <MachineCard key={m.id} m={m} />)}</ul>

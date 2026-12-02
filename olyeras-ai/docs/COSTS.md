@@ -9,7 +9,7 @@
 | Avukat: sözleşme + KVKK metinleri | [?] teklif | - | Pilot öncesi **evet** |
 | Mali müşavir (şirket kuruluşu + aylık) | [?] teklif | - | Fatura kesmek için evet |
 | VPS (TR) | [?] sağlayıcı fiyatı | ARCHITECTURE §4 | Yayın için evet |
-| Alt alan adı ai.olyeras.com.tr | 0 TL (mevcut alan adı) [V] | DNS değişikliği onay | Evet |
+| Alan adları olyerasai.com + olyerasai.com.tr (Natro) | Kurucu beyanı: alındı; yenileme ücreti [?] | DNS kayıtları: DEPLOYMENT.md §3 | Evet |
 | E-fatura entegratörü | [?] | Şirketle | Evet (fatura için) |
 | Harici YZ API | 0 (kapalı) | D-010 | Hayır |
 | WhatsApp Business Platform | [?] | Faz 3 | Hayır |

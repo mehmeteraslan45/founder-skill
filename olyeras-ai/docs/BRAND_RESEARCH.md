@@ -28,18 +28,23 @@
 - Marka sahibi gerçek kişi. Şirket kurulursa: markanın şirkete devri veya **lisans sözleşmesi** (gıda faaliyeti ile teknoloji faaliyeti ayrı tüzel kişide olabilir). Karar DECISIONS.md'de bekliyor.
 - Ticaret unvanı ≠ marka. Şirket unvanında "OLYERAS" kullanımı ayrıca Ticaret Sicili'nde kontrol edilmeli.
 
-## 4. Kurumsal kimlik (teknoloji markası, gıda logosundan bağımsız)
+## 4. Kurumsal kimlik v2 (2026-12-02, kurucu talimatı; D-016)
 | Öğe | Karar |
 |---|---|
-| İşaret | Üç düğümlü kırık çizgi: kazıcı kolu + veri bağlantısı. Lacivert kare içinde amber çizgi, beyaz düğümler (`src/components/Logo.tsx`, `public/icon.svg`) |
-| Alternatif A | Kelime markası: "OLYERAS" lacivert, "AI" amber, ayrı işaret yok (en ucuz, tescil başvurusuyla birebir) |
-| Alternatif B | "O" harfi içinde kazıcı kepçesi silueti, tek renk (baskı/araç giydirme için) |
-| Renkler | Gece lacivert `#0b1f33` (metin, güven) · Sinyal amber `#f5a524` (birincil eylem, iş makinesi sarısı) · Çelik gri `#5b6b7b` · Çizgi `#d9e0e7` · Zemin `#f6f8fa` · Başarı `#127a4a` · Hata `#b42318` |
-| Kontrast | Lacivert/beyaz ≈ 16:1; amber düğme üzerinde koyu metin `#3a2500` (beyaz metin amber üzerinde kullanılmaz) [V, araçla ölçülecek] |
-| Tipografi | Inter (açık lisans) veya sistem fontu; başlık 700, gövde 400; Türkçe karakter tam destek |
-| İkon dili | 2 px çizgi ikonlar, yuvarlak uçlar; makine kategorileri için tek tip piktogram seti (Faz 2) |
-| Ses tonu | Net, kısa, sahadan: "Ne lazım, nerede, ne zaman?" Abartı yok ("en ucuz", "garanti" yok) |
-| Mobil | Talep formu ana sayfanın ilk ekranında; dokunma hedefi ≥ 44 px; tek sütun |
+| Slogan | **Geleceği Birlikte Kodluyoruz.** / EN: *Coding the Future, Together.* |
+| İşaret | Lacivert kare içinde yükselen üç düğümlü hat (veri akışı + kazıcı kolu), mavi gradyan çizgi, beyaz düğümler (`src/components/Logo.tsx`, `public/icon.svg`) |
+| Alternatif A | Yalnız kelime markası: "OLYERAS" beyaz/lacivert + "AI" elektrik mavisi (tescil başvurusuyla birebir, en ucuz baskı) |
+| Alternatif B | Köşeli "O" içinde devre izi; tek renk (favicon, araç giydirme) |
+| Siyah | `#05070d` koyu bölümler |
+| Koyu lacivert | `#0a1730` başlık/metin, koyu zemin |
+| Beyaz | `#ffffff` |
+| Elektrik mavisi | `#1d5bff` birincil düğme (beyaz metin **5,26:1**, AA) · `#4d8dff` koyu zeminde vurgu metni (**5,58:1**) · `#60a5fa` parlama |
+| İkincil metin | `#94a3b8` koyu zeminde (**6,95:1**) · `#5b6b7b` açık zeminde (**5,48:1**) |
+| Kontrast | Python ile WCAG formülüyle ölçüldü (2026-12-02). Beyaz metin `#4d8dff` üzerinde kullanılmaz (3,2:1) |
+| Tipografi | Inter veya sistem fontu; başlık 700 sıkı aralık, gövde 400 |
+| Animasyon | Yalnız transform/opacity; kaydırınca beliriş, hafif süzülme, parlama; `prefers-reduced-motion` ile kapanır; JS yoksa içerik görünür |
+| Ses tonu | Net, kısa, kanıta dayalı; "en iyi/garanti" yok; sahte istatistik yok |
+| Uygulama ekranları | Açık tema (okunabilirlik), aynı tokenlar |
 
 ## 5. Resmî araştırma adımları (kurucu yapacak, ücretsiz)
 1. **TÜRKPATENT araştırma** (turkpatent.gov.tr/research veya EPATS > Marka Araştırma, e-Devlet ile): "OLYERAS", "OLYERAS AI", "OLYERA*", "OLIERAS", "OLİERAS", "OLERAS" sınıf 9, 35, 37, 39, 42.

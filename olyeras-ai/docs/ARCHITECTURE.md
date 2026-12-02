@@ -40,7 +40,7 @@ Göç aracı canlı görünen bir URL'ye `APP_ENV=production` olmadan çalışma
 | Vercel (ücretsiz/hobby) + Neon/Supabase PG ücretsiz katman | Sıfır operasyon, hızlı | Hobby planı ticari kullanıma uygun olmayabilir [?]; veri yurt dışı (KVKK L-03) |
 | Tek VPS (TR veya AB) + Docker (Next + PG) | Düşük sabit maliyet, veri yeri kontrolü | Yedek, güncelleme, güvenlik bizde |
 | **Öneri [V]:** Pilot için tek küçük VPS (TR veri merkezi) + günlük şifreli yedek; trafik artınca yönetilen PG | KVKK aktarım sorununu azaltır | Kurulum 1 gün |
-Alt alan adı: `ai.olyeras.com.tr` (DNS kaydı = onay; mevcut site kayıtlarına dokunulmaz, yalnız yeni A/CNAME).
+Alan adı: `olyerasai.com` (ana), `olyerasai.com.tr` → 301 yönlendirme; sağlayıcı Natro. Kayıtlar ve kurulum: `DEPLOYMENT.md`. Üretim paketi: `Dockerfile` (standalone), `docker-compose.prod.yml` (uygulama + PG + Caddy/HTTPS). Mevcut olyeras.com(.tr) kayıtlarına dokunulmaz.
 
 ## 5. Ölçeklenme yolu
 1. Okuma ağırlıklı sayfalar önbellek; DB bağlantı havuzu (max 5) → PgBouncer.

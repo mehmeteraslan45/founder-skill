@@ -15,6 +15,7 @@ const browser = await chromium.launch();
 const fail = (m) => { console.error("E2E HATA:", m); process.exit(1); };
 const SHOT_DIR = process.env.SHOT_DIR; // ayarlanırsa önizleme ekran görüntüleri alınır
 let shotNo = 0;
+const scrollAll = async (p) => { await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); }); await p.waitForTimeout(800); };
 const shot = async (p, name) => { if (SHOT_DIR) await p.screenshot({ path: `${SHOT_DIR}/${String(++shotNo).padStart(2, "0")}-${name}.png`, fullPage: true }); };
 const ctxOpts = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: SHOT_DIR ? 2 : 1, locale: "tr-TR" };
 async function register(ctx, kind, name) {
@@ -27,8 +28,19 @@ async function register(ctx, kind, name) {
 }
 const cCtx = await browser.newContext(ctxOpts); const sCtx = await browser.newContext(ctxOpts); const s2Ctx = await browser.newContext(ctxOpts);
 // 1) Müşteri kaydı + YZ ile talep
+// 0) Kurumsal site: TR/EN, slogan, dürüst durum etiketleri, iletişim
+const v0 = await (await browser.newContext(ctxOpts)).newPage();
+await v0.goto(BASE); await v0.waitForSelector("text=Geleceği Birlikte Kodluyoruz.");
+if ((await v0.locator("html").getAttribute("lang")) !== "tr") fail("TR sayfa lang");
+if (!(await v0.content()).includes("mailto:info@olyeras.com")) fail("iletişim e-postası yok");
+if ((await v0.locator("text=Yol haritasında").count()) < 3) fail("durum etiketleri eksik");
+await scrollAll(v0); await shot(v0, "kurumsal-ana-sayfa");
+await v0.click("a[aria-label='English']"); await v0.waitForURL("**/en"); await v0.waitForSelector("text=Coding the Future, Together.");
+if ((await v0.locator("html").getAttribute("lang")) !== "en") fail("EN sayfa lang");
+await scrollAll(v0); await shot(v0, "kurumsal-en");
+const csp = (await (await fetch(`${BASE}/`)).headers.get("content-security-policy")) ?? ""; if (!csp.includes("frame-ancestors 'none'")) fail("CSP başlığı yok");
 const c = await register(cCtx, "musteri", "insaat");
-await c.goto(BASE);
+await c.goto(`${BASE}/kiralama`);
 await c.fill("#raw", "Yarın Altınkum'da 3 gün operatörlü mini ekskavatör lazım, tel 0532 111 22 33");
 await c.click("button:has-text('Formu otomatik doldur')");
 await c.waitForSelector("text=Güven: %");
@@ -121,7 +133,9 @@ await c.waitForURL("**/giris/dogrulama**");
 const blocked = await (await cCtx.newPage()).goto(`${BASE}/admin`); if (!blocked.url().includes("/giris")) fail("kodsuz oturum yönetici paneline girdi");
 await c.fill("#code", "000000"); await c.click("button:has-text('Doğrula')"); await c.waitForSelector("text=Kod hatalı");
 await c.fill("#code", totp(secret, 1)); await c.click("button:has-text('Doğrula')"); await c.waitForURL("**/panel");
-await c.setViewportSize({ width: 390, height: 844 }); await c.goto(BASE);
+await c.setViewportSize({ width: 390, height: 844 });
+for (const path of ["/en", "/kiralama"]) { await c.goto(BASE + path); if (await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`mobilde yatay taşma: ${path}`); }
+await c.goto(BASE); await scrollAll(c);
 const overflow = await c.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 if (overflow) {
   const off = await c.evaluate(() => [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1)

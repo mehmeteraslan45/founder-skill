@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
 import path from "node:path";
+import { stripMetadata } from "./imageMeta";
 
 export const MAX_BYTES = 5 * 1024 * 1024;
 export const MAX_PHOTOS = 8;
@@ -14,9 +15,11 @@ export function sniffImage(b: Buffer): { mime: "image/jpeg" | "image/png" | "ima
   if (b.length > 12 && b.subarray(0, 4).toString("ascii") === "RIFF" && b.subarray(8, 12).toString("ascii") === "WEBP") return { mime: "image/webp", ext: "webp" };
   return null;
 }
-export async function storeImage(b: Buffer) {
+export async function storeImage(input: Buffer) {
+  let b = input;
   if (b.length === 0 || b.length > MAX_BYTES) throw new Error("Fotoğraf en fazla 5 MB olmalı");
   const t = sniffImage(b); if (!t) throw new Error("Yalnız JPEG, PNG veya WEBP yüklenebilir");
+  try { b = stripMetadata(b, t.mime); } catch { throw new Error("Görüntü dosyası okunamadı (bozuk olabilir)"); } // konum/cihaz meta verisi silinir
   const key = `${createHash("sha256").update(b).digest("hex")}.${t.ext}`;
   await mkdir(DIR(), { recursive: true });
   await writeFile(path.join(/* turbopackIgnore: true */ DIR(), key), b, { flag: "w" });

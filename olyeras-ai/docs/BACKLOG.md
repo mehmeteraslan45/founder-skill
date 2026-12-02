@@ -16,8 +16,13 @@
 - [x] K-02 Favoriler · [x] K-03 Kayıtlı arama (uygulama içi "yeni" rozeti; e-posta bildirimi P-09)
 - [x] K-04 Mesajlaşma (maskeleme) · [ ] K-04b kötüye kullanım bildirimi
 - [x] K-05 Makine düzenleme, yayından kaldırma, müsaitlik bloğu
-- [ ] K-01b Fotoğraf küçültme/EXIF konum temizleme (kişisel veri: konum meta verisi) **öncelikli**
+- [x] K-01b EXIF/XMP/IPTC konum temizleme (JPEG/PNG/WEBP) · [ ] K-01c fotoğraf küçültme
 - [ ] K-06 Harita görünümü (Faz C) · K-07 İlan şikâyet/kaldırma süreci (L-01b)
+
+## Site / i18n
+- [ ] I-01 Uygulama ekranlarının İngilizcesi (şu an yalnız kurumsal site TR/EN)
+- [ ] I-02 Kurumsal alt sayfalar (platform detayları, hakkımızda) gerçek içerik geldikçe
+- [ ] I-03 CSP nonce (Next.js proxy) ile `unsafe-inline` kaldırma
 
 ## Ürün (Faz 1.5 / 2)
 - [x] P-01 TOTP 2FA · [x] P-02 Deneme sınırı · [x] P-03 CSP (nonce: P-03b)
