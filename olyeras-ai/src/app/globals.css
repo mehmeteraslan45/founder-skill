@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* OLYERAS AI kimlik tokenları (docs/BRAND_RESEARCH.md §Kurumsal kimlik) */
+@theme {
+  --color-ink: #0b1f33;        /* Gece lacivert: ana metin, başlık */
+  --color-ink-2: #23384d;
+  --color-signal: #f5a524;     /* Sinyal amber: birincil eylem (iş makinesi sarısına referans) */
+  --color-signal-ink: #3a2500;
+  --color-steel: #5b6b7b;      /* Çelik gri: ikincil metin */
+  --color-line: #d9e0e7;
+  --color-paper: #f6f8fa;
+  --color-ok: #127a4a;
+  --color-bad: #b42318;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+.card { @apply rounded-xl border border-line bg-white p-4 sm:p-6; }
+.btn { @apply inline-flex items-center justify-center rounded-lg bg-signal px-4 py-2.5 font-semibold text-signal-ink hover:brightness-95 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center justify-center rounded-lg border border-line bg-white px-4 py-2.5 font-medium hover:bg-paper; }
+.input { @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base; }
+.label { @apply mb-1 block text-sm font-medium text-ink-2; }
+.muted { @apply text-sm text-steel; }

@@ -1,45 +1,48 @@
-# CLAUDE.md: OLYERAS Proje Anayasası (TASLAK v0.1)
+# CLAUDE.md: Proje Anayasası (v1.0, 2026-12-02)
 
-> Not: 2026-12-02 tarihinde depoda CLAUDE.md bulunamadı. Bu taslak, kullanıcının
-> "OLYERAS: Ana İşletme ve Marka Talimatı" tercihlerinden türetildi. Kullanıcı kendi
-> CLAUDE.md'sini sağlarsa bu dosya onunla değiştirilir.
+## 0. Her oturumun başında
+1. Bu dosyayı ve `olyeras-ai/docs/STATUS.md` dosyasını oku.
+2. Diğer belgeleri yalnız ilgili görev gerektirdiğinde aç. Aynı araştırmayı tekrarlama: önce `olyeras-ai/docs/SOURCES.md`.
+3. Oturum sonunda STATUS.md'ye: tamamlanan, sorunlar, değişiklikler, sonraki adım.
 
-## Amaç
-Türkiye'den çıkan, izlenebilir, kanıta dayalı premium zeytinyağını (OLYERAS) şeflerin,
-fine-dining restoranların, gurme mağazaların ve distribütörlerin mutfağına sokmak.
-Öncelik sırası: zeytin → hasat → üretim → kimyasal → duyusal → gastronomik karakter →
-izlenebilirlik → hikâye → ambalaj → pazarlama.
+## 1. Kesin marka kararı
+- Teknoloji girişiminin **tek marka adı: OLYERAS AI**.
+- OLY AI, OLY MAKİNE, OLYERAS TECH, OLYERAS AI RENT, OLYERAS AI BUILD ve benzeri ayrı markalar **kullanılmaz**. Modüller marka değil, özellik adıdır (ör. "OLYERAS AI içinde Hafriyat İhalesi").
+- OLYERAS AI, ileride birden fazla sektöre hizmet verebilecek bağımsız bir teknoloji platformudur. İlk dikey: iş makinesi kiralama, hafriyat, nakliye, inşaat satınalma. İlk pilot: **Didim**.
 
-## Çalışma kuralları
-1. Doğrulanmış bilgi ile varsayımı her dokümanda ayrı işaretle: **[DOĞRULANDI: kaynak]**, **[VARSAYIM]**, **[DOĞRULANACAK]**.
-2. Bilgi uydurma. Kaynak yoksa "bulunamadı" yaz.
-3. Sayısal düşün: maliyet, marj, MOQ, ROI, CAC, LTV. Girdi yoksa formülü ver, rakam uydurma.
-4. Zayıf fikre açıkça "Bunu yapmayalım" de, alternatif sun.
-5. Kanıtsız üstünlük ifadesi kullanma ("en iyi", "efsane" vb.).
-6. Az token: gereksiz tekrar yok, araştırma kaynaklarıyla dosyaya yazılır.
+## 2. Mevcut marka ve gıda işi (korunur)
+- Mevcut marka: **OLYERAS**, sahibi Mehmet Eraslan, tescil no 2022/045952, başvuru 31.03.2022, tescil 15.08.2022, koruma bitişi 31.03.2032 (belgeye göre), sınıflar 29 ve 35. Alan adı: olyeras.com.tr. (Kullanıcı beyanı; TÜRKPATENT'te güncel durumu henüz doğrulanamadı.)
+- Önerilen platform adresi: ai.olyeras.com.tr (DNS değişikliği onay gerektirir).
+- Zeytinyağı/gıda çalışması `olyeras/` klasöründedir; OLYERAS AI ondan **bağımsızdır**. Mevcut Olyeras e-ticaret sisteminin dosyalarına, DNS'ine, müşteri kayıtlarına, veritabanına izinsiz dokunulmaz.
 
-## Onay gerektiren işlemler (kullanıcı onayı olmadan YAPILMAZ)
-- Ücretli servis/abonelik, alan adı satın alma
-- Marka başvurusu (TÜRKPATENT, EUIPO, WIPO/Madrid, USPTO)
-- Gerçek müşteri/şef/distribütör ile iletişim (e-posta, DM, numune gönderimi)
-- Canlı yayına alma (deploy), DNS değişikliği
-- Ödeme işlemi, ödeme altyapısı aktivasyonu
-Bekleyen onaylar `STATUS.md` → "Onay Bekleyenler" bölümünde tutulur.
+## 3. Çalışma kuralları
+1. Doğrulanmış bilgi ile varsayımı ayır: **[D]** doğrulandı (kaynak + tarih), **[V]** varsayım, **[?]** doğrulanacak.
+2. Bilgi, rakam, müşteri sayısı uydurma. Kaynak yoksa "bulunamadı" yaz. Araştırma yapılamadıysa açıkça söyle.
+3. Sayısal düşün (komisyon, hacim, marj, CAC, nakit). Girdi yoksa formül + senaryo, varsayım etiketiyle.
+4. Zayıf fikre "Bunu yapmayalım" de, gerekçe ve alternatif sun.
+5. Hukuki sonuçlar kesin güvence değildir; avukat/mali müşavir kontrol listesine dönüştür.
+6. Düşük token: kısa, tekrarsız, kaynaklar dosyada.
 
-## Proje dokümantasyonu
-| Dosya | İçerik |
-|---|---|
-| `STATUS.md` | Aşama aşama ilerleme, onay bekleyenler, sonraki adım |
-| `olyeras/docs/RESEARCH.md` | Rakip (TR + dünya), marka/isim hakkı, hukuki gereklilikler: kaynaklı |
-| `olyeras/docs/BUSINESS_MODEL.md` | İş modeli, ürün mimarisi, şef satış hunisi, fiyat merdiveni, finansal fizibilite |
-| `olyeras/docs/ARCHITECTURE.md` | Teknik mimari, güvenlik, maliyet, veritabanı tasarımı |
-| `olyeras/docs/MVP_PLAN.md` | MVP kapsamı, aşamalar, başarı ölçütleri |
-| `olyeras/db/schema.sql` | PostgreSQL şeması (izlenebilirlik + B2B CRM) |
-| `olyeras/scripts/test_db.sh` | Yerel şema testi (internet/ücret gerektirmez) |
+## 4. Açık onay gerektiren işlemler (onaysız YAPILMAZ)
+Para harcama · marka tescil başvurusu · sözleşme imzalama · gerçek müşterilere mesaj · canlı yayın · alan adı/DNS değişikliği · mevcut Olyeras sistemine müdahale · gerçek ödeme alma · hassas veri paylaşma · geri döndürülemez veri silme.
+Bunların dışındaki proje klasörü içi araştırma, dokümantasyon, kodlama ve test bağımsız yürütülür. Güvenlik mekanizmaları ve izinler atlatılmaz.
 
-## Teknik ilkeler
-- Varsayılan: düşük maliyet, yönetilen PostgreSQL, statik-öncelikli web, sunucusuz API.
-- Kişisel veri: KVKK + GDPR (hukuki dayanak, rıza tarihi, saklama süresi şemada zorunlu).
-- Gizli bilgiler `.env` içinde, asla commit edilmez.
-- Her değişiklikten sonra `olyeras/scripts/test_db.sh` ve `pytest tests` çalıştırılır.
-- Depodaki `skills/` (founder-skill) araç setidir; OLYERAS çalışması `olyeras/` altında tutulur.
+## 5. İş modeli ilkeleri (başlangıç)
+- Komisyonlu aracılık. Makine alma, kredi, ofis/depo, personel, yüksek reklam, gereksiz ücretli yazılım, talep oluşmadan altyapı harcaması YOK.
+- Müşteri parası, hukuki/lisans durumu (6493 sayılı Kanun) doğrulanmadan platform hesabında **tutulmaz**.
+- Kurucunun çevresi (≈40 inşaat, ≈100 hafriyat firması) potansiyeldir; kayıtlı müşteri sayılmaz.
+- İşverenle çıkar çatışması doğurabilecek faaliyetten kaçınılır (bkz. LEGAL_CHECKLIST §İşveren).
+
+## 6. Teknik ilkeler
+- Proje: `olyeras-ai/` (bağımsız klasör, bağımsız veritabanı). Next.js + TypeScript + PostgreSQL + Tailwind, modüler monolit, PWA.
+- Para: kuruş cinsinden BIGINT; kayan nokta yok. Çift rezervasyon DB kısıtıyla engellenir. Kritik durum değişiklikleri denetim kaydına yazılır.
+- YZ: sağlayıcıdan bağımsız katman; fiyat/stok/müsaitlik **üretmez**; İSG, kaldırma kapasitesi, operatör yeterliliği kararlarında insan onayı zorunlu; YZ kapalıyken temel akış çalışır; YZ'ye giden kişisel veri maskelenir.
+- Ortamlar: local / test / production ayrı. Gerçek müşteri verisi test ortamında kullanılmaz. Sırlar `.env.local` içinde, asla commit edilmez.
+- Her değişiklikten sonra: `cd olyeras-ai && npm run test:all` (ve arayüz değiştiyse `bash scripts/e2e.sh`), kökte `pytest tests`.
+- Depo kuralı: metin dosyalarında uzun tire (U+2014) kullanılmaz (kök testleri denetler).
+
+## 7. Belge haritası (`olyeras-ai/docs/`)
+PROJECT_BRIEF · BRAND_RESEARCH · TRADEMARK_APPLICATION · COMPETITORS · MARKET_RESEARCH · BUSINESS_MODEL · FINANCIAL_MODEL · LEGAL_CHECKLIST · ARCHITECTURE · DATABASE · SECURITY · AI_DESIGN · PILOT_PLAN · SALES_PLAYBOOK · GRANTS · RISK_REGISTER · ROADMAP · BACKLOG · DECISIONS · STATUS · COSTS · SOURCES
+
+## 8. Depo notu
+Kökteki `skills/`, `tests/`, `README.md` founder-skill araç setine aittir (kök README testlerle korunur). OLYERAS AI'ın README'si `olyeras-ai/README.md`'dir.

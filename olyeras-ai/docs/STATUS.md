@@ -1,0 +1,34 @@
+# STATUS: OLYERAS AI
+
+## Aşama 1: Araştırma + MVP prototipi (2026-12-02) ✅
+### Tamamlanan
+- Marka kararı uygulandı: tek marka **OLYERAS AI**; CLAUDE.md v1.0 yazıldı (eski alt marka adları projede hiç kullanılmamıştı; yasak listesi eklendi). Gıda çalışması `olyeras/` askıda ve ayrı.
+- 22 belge `olyeras-ai/docs/` altında + README. Kaynaklar tarihli: SOURCES.md.
+- Yerel prototip (`olyeras-ai/`): Next.js 16 + TS + Tailwind 4 + PostgreSQL 16, modüler monolit, PWA manifest.
+  - Firma üyeliği, giriş/çıkış, makine kaydı, müsaitlik (blok + rezervasyon), kiralama/hafriyat/nakliye talebi, YZ talep analizi (kural tabanlı, maskeleme, harici YZ hatasında düşüş), teklif toplama, açıklanabilir karşılaştırma + anormal fiyat uyarısı, durum takibi, komisyon tahakkuku, yönetici paneli.
+- **Testler:** `npm run test:all` → tip kontrolü + **19 test geçti** (birim + gerçek PG entegrasyon: firma izolasyonu, rakip fiyat gizliliği, çift rezervasyon DB engeli + işlem geri alma, komisyon, denetim kaydı, durum geçişleri). `bash scripts/e2e.sh` → **tarayıcı uçtan uca geçti** (kayıt → YZ ile talep → makine → teklif → kabul → %5 komisyon 2.250 TL → yönetici → mobil 390 px taşma yok). Kök `pytest tests` 29/29.
+
+### Sorunlar / sınırlar (açıkça)
+- **Resmî marka veritabanları (TÜRKPATENT/EPATS, WIPO, TMview, EUIPO) ve Ticaret Sicili bu ortamdan açılamadı → resmî marka araştırması YAPILMADI.** Web taramasında "OLYERAS"/"OLYERAS AI" birebir sonuç yok.
+- Mevcut tescilin (2022/045952) güncel durumu ve 35. sınıf listesi doğrulanmadı (kullanıcı beyanı).
+- Rakiplerden MachineGo, STRELA AI, MakineGönder, Altyüklenici, Yapivox, LOTX için kaynak bulunamadı. Uygulama yorumları/şikâyet analizi yapılmadı.
+- Didim bölgesel fiyat verisi kamuya açık değil; finansal model senaryo bazlı.
+- Tescil ücreti (7.010 TL) yalnız ikincil kaynaklarda.
+- Test sırasında bulunan hata düzeltildi: "60.000" (TR binlik yazımı) reddediliyordu.
+
+### Değişiklikler
+- Kök `tests/test_repo.py`: metin taraması `node_modules`/`.next` hariç (D-012).
+
+## Onay bekleyenler
+| İşlem | Belge |
+|---|---|
+| Marka başvurusu OLYERAS AI (9+35+42, ≈15.800 TL harç) | TRADEMARK_APPLICATION |
+| Avukat + mali müşavir teklifleri | LEGAL_CHECKLIST, COSTS |
+| Barındırma (VPS) + ai.olyeras.com.tr DNS kaydı + canlı yayın | ARCHITECTURE §4 |
+| Pilot firmalarla iletişim (görüşme metinleri hazır) | SALES_PLAYBOOK, PILOT_PLAN |
+| D-007 şirket/sahiplik, D-009 tanıtım komisyonu | DECISIONS |
+
+## Sonraki adım: Aşama 1.5
+1. Kurucudan: B-01 (EPATS sonuçları), B-02 (rakip linkleri), B-03, B-04.
+2. Claude (onaysız yapılabilir): P-01 2FA, P-02 rate limit, P-03 CSP, P-04/P-05 iş emri + puantaj + hakediş, P-10 takvim arayüzü.
+3. Onay gelirse: VPS kurulumu ve yayın hazırlığı.

@@ -1,0 +1,34 @@
+# OLYERAS AI
+
+Yapay zekâ destekli iş makinesi kiralama, hafriyat, nakliye ve inşaat satınalma platformu. Pilot: Didim.
+Durum: **yerel prototip (MVP v0.1)**, canlı değil. Ayrıntı: `docs/STATUS.md`.
+
+## Hızlı başlangıç (yerel)
+```bash
+cd olyeras-ai
+npm install
+docker compose up -d                 # veya kendi yerel PostgreSQL'iniz
+cp .env.example .env.local           # DATABASE_URL'i düzenleyin
+npm run db:migrate
+npm run dev                          # http://localhost:3000
+```
+Yönetici: `/kayit` ile kaydolun, sonra `node scripts/create-admin.mjs <eposta>`.
+
+## Testler (internet, ücretli servis veya gerçek veri gerektirmez)
+```bash
+npm run test:all      # geçici PostgreSQL + göç + tip kontrolü + birim/entegrasyon testleri
+bash scripts/e2e.sh   # üretim derlemesi + tarayıcı uçtan uca akış
+```
+
+## MVP kapsamı
+Firma üyeliği · makine kaydı · müsaitlik (blok + rezervasyon çakışma engeli) · kiralama/hafriyat/nakliye talebi · YZ destekli talep analizi (kural tabanlı, sağlayıcıdan bağımsız) · teklif toplama · açıklanabilir teklif karşılaştırma + anormal fiyat uyarısı · talep/iş durumu takibi · komisyon tahakkuku · yönetici paneli.
+
+## Yapı
+```
+src/app          sayfalar ve sunucu eylemleri (Next.js App Router)
+src/lib/domain   para, komisyon, sıralama, anomali, durum makinesi (saf, test edilir)
+src/lib/ai       YZ katmanı (kural tabanlı ayrıştırıcı, maskeleme, sağlayıcı arayüzü)
+src/lib/db       PostgreSQL erişimi, firma izolasyonu
+db/migrations    SQL şema
+docs/            proje hafızası
+```
