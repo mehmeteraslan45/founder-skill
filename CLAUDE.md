@@ -1,7 +1,7 @@
-# CLAUDE.md — OLYERAS Proje Anayasası (TASLAK v0.1)
+# CLAUDE.md: OLYERAS Proje Anayasası (TASLAK v0.1)
 
 > Not: 2026-12-02 tarihinde depoda CLAUDE.md bulunamadı. Bu taslak, kullanıcının
-> "OLYERAS — Ana İşletme ve Marka Talimatı" tercihlerinden türetildi. Kullanıcı kendi
+> "OLYERAS: Ana İşletme ve Marka Talimatı" tercihlerinden türetildi. Kullanıcı kendi
 > CLAUDE.md'sini sağlarsa bu dosya onunla değiştirilir.
 
 ## Amaç
@@ -30,7 +30,7 @@ Bekleyen onaylar `STATUS.md` → "Onay Bekleyenler" bölümünde tutulur.
 | Dosya | İçerik |
 |---|---|
 | `STATUS.md` | Aşama aşama ilerleme, onay bekleyenler, sonraki adım |
-| `olyeras/docs/RESEARCH.md` | Rakip (TR + dünya), marka/isim hakkı, hukuki gereklilikler — kaynaklı |
+| `olyeras/docs/RESEARCH.md` | Rakip (TR + dünya), marka/isim hakkı, hukuki gereklilikler: kaynaklı |
 | `olyeras/docs/BUSINESS_MODEL.md` | İş modeli, ürün mimarisi, şef satış hunisi, fiyat merdiveni, finansal fizibilite |
 | `olyeras/docs/ARCHITECTURE.md` | Teknik mimari, güvenlik, maliyet, veritabanı tasarımı |
 | `olyeras/docs/MVP_PLAN.md` | MVP kapsamı, aşamalar, başarı ölçütleri |

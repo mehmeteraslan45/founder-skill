@@ -1,10 +1,10 @@
-# OLYERAS — Teknik Mimari ve Veritabanı (Aşama 1)
+# OLYERAS: Teknik Mimari ve Veritabanı (Aşama 1)
 
 ## 1. MVP'nin çözdüğü iş problemleri
 1. **Lot/QR izlenebilirlik sayfası:** şişedeki QR → hasat, parsel, çeşit, sıkım sıcaklığı/süresi, analiz ve duyusal sonuç. (Şefe "kanıt" sunar; AB etiket iddialarını belgeler.)
 2. **Şef numune talep akışı:** form → onay → kargo → geri bildirim → sipariş.
 3. **İç panel:** parti verisi girişi, CRM, fiyat listeleri (EXW/distr./HoReCa/perakende).
-4. **Katalog + B2B fiyat talebi** (ödeme MVP'de yok; teklif/proforma ile — ödeme onay gerektirir).
+4. **Katalog + B2B fiyat talebi** (ödeme MVP'de yok; teklif/proforma ile: ödeme onay gerektirir).
 
 ## 2. Mimari (düşük maliyet, güvenli, ölçeklenebilir)
 ```
@@ -27,16 +27,16 @@
 - Veritabanı günlük yedek + yılda bir geri yükleme testi.
 - Formlarda rate-limit + captcha (spam numune talebi maliyeti önler).
 
-## 4. Maliyet tahmini (ilk 6 ay) [V — onay öncesi sağlayıcı sayfasından teyit]
+## 4. Maliyet tahmini (ilk 6 ay) [V: onay öncesi sağlayıcı sayfasından teyit]
 | Kalem | Tahmin |
 |---|---|
 | Hosting + CDN (ücretsiz katman) | 0 $ |
 | Veritabanı (ücretsiz katman, <500 MB) | 0 $ |
-| Alan adı (.com + .com.tr) | yıllık ücret — **onay gerekli** |
+| Alan adı (.com + .com.tr) | yıllık ücret: **onay gerekli** |
 | İşlem e-postası (düşük hacim ücretsiz katman) | 0 $ |
 | **Toplam** | **~0–15 $/ay + alan adı** |
 
-## 5. Veritabanı tasarımı (özet) — tam DDL: `olyeras/db/schema.sql`
+## 5. Veritabanı tasarımı (özet): tam DDL: `olyeras/db/schema.sql`
 | Alan | Tablolar |
 |---|---|
 | Tarla | `olive_variety`, `parcel`, `parcel_variety`, `field_operation` (ilaçlama/PHI kaydı) |
@@ -51,5 +51,5 @@
 **Bilinen sınırlama:** `v_lot_trace`, bir tanka dolum tarihinden önce giren tüm sıkımları listeler (tank harmanı). Hassas tank-boşaltma muhasebesi (FIFO hacim) Aşama 3'te eklenecek.
 
 ## 6. Yerel geliştirme
-- `olyeras/scripts/test_db.sh` — geçici PostgreSQL açar, şema + test verisi + doğrulamaları çalıştırır, siler (internet/Docker gerekmez). **Durum: geçti (2026-12-02).**
-- `olyeras/docker-compose.yml` — kalıcı yerel DB (opsiyonel).
+- `olyeras/scripts/test_db.sh`: geçici PostgreSQL açar, şema + test verisi + doğrulamaları çalıştırır, siler (internet/Docker gerekmez). **Durum: geçti (2026-12-02).**
+- `olyeras/docker-compose.yml`: kalıcı yerel DB (opsiyonel).
