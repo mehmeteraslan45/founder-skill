@@ -1,0 +1,14 @@
+# Yerel geliştirme veritabanı (opsiyonel; test_db.sh Docker gerektirmez)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: olyeras
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yerel_gelistirme}
+      POSTGRES_DB: olyeras
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
