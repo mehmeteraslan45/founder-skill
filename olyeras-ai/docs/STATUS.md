@@ -16,6 +16,8 @@
 - Tescil ücreti (7.010 TL) yalnız ikincil kaynaklarda.
 - Test sırasında bulunan hata düzeltildi: "60.000" (TR binlik yazımı) reddediliyordu.
 
+- Önizleme turunda (2026-12-02) bulunan ve düzeltilen hatalar: (1) makinesi olmayan tedarikçi teklif veremiyordu (boş sayı alanı 0'a çevriliyordu, yabancı anahtar hatası); (2) YZ "yarın" ipucunu tarihe yazmıyordu. E2E artık 2 tedarikçili karşılaştırmayı ve bu iki durumu da test ediyor; `SHOT_DIR` ile önizleme görüntüleri alınabiliyor.
+
 ### Değişiklikler
 - Kök `tests/test_repo.py`: metin taraması `node_modules`/`.next` hariç (D-012).
 

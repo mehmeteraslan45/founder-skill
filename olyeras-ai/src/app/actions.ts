@@ -9,6 +9,10 @@ import { requireUser, currentUser } from "@/lib/session";
 import { parseTL } from "@/lib/domain/money";
 import { parseRequest } from "@/lib/ai";
 
+// Boş form alanı -> undefined (z.coerce "" değerini 0 yapar; yabancı anahtar hatasına yol açıyordu)
+const optNum = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((v) => (v === "" || v === null || v === undefined ? undefined : v), schema.optional());
+
 export type FormState = { error?: string; ok?: string } | undefined;
 const secure = process.env.APP_ENV === "production";
 
@@ -61,10 +65,10 @@ export async function analyzeAction(text: string) {
 }
 
 const RequestSchema = z.object({
-  type: z.enum(["kiralama", "hafriyat", "nakliye"]), categoryId: z.coerce.number().int().optional().or(z.literal("").transform(() => undefined)),
+  type: z.enum(["kiralama", "hafriyat", "nakliye"]), categoryId: optNum(z.coerce.number().int()),
   locationText: z.string().trim().min(2).max(200), startDate: z.iso.date(),
-  durationDays: z.coerce.number().int().positive().max(365).optional().or(z.literal("").transform(() => undefined)),
-  volumeM3: z.coerce.number().positive().max(1e6).optional().or(z.literal("").transform(() => undefined)),
+  durationDays: optNum(z.coerce.number().int().positive().max(365)),
+  volumeM3: optNum(z.coerce.number().positive().max(1e6)),
   dumpSite: z.string().max(200).optional(), withOperator: z.string().optional(),
   description: z.string().trim().min(3).max(4000), rawText: z.string().max(2000).optional(), aiParsed: z.string().optional(),
 });
@@ -83,8 +87,8 @@ export async function createRequestAction(_: FormState, fd: FormData): Promise<F
 
 const MachineSchema = z.object({
   categoryId: z.coerce.number().int(), brand: z.string().max(60).optional(), model: z.string().max(60).optional(),
-  year: z.coerce.number().int().min(1970).max(2100).optional().or(z.literal("").transform(() => undefined)),
-  capacityValue: z.coerce.number().positive().optional().or(z.literal("").transform(() => undefined)),
+  year: optNum(z.coerce.number().int().min(1970).max(2100)),
+  capacityValue: optNum(z.coerce.number().positive()),
   capacityUnit: z.string().max(20).optional(), withOperator: z.string().optional(), dailyRate: z.string().optional(),
 });
 export async function addMachineAction(_: FormState, fd: FormData): Promise<FormState> {
@@ -100,7 +104,7 @@ export async function addMachineAction(_: FormState, fd: FormData): Promise<Form
 }
 
 const OfferSchema = z.object({
-  requestId: z.coerce.number().int(), machineId: z.coerce.number().int().optional().or(z.literal("").transform(() => undefined)),
+  requestId: z.coerce.number().int(), machineId: optNum(z.coerce.number().int()),
   price: z.string().min(1), includesFuel: z.string().optional(), includesTransport: z.string().optional(),
   availableFrom: z.iso.date(), leadTimeDays: z.coerce.number().int().min(0).max(365), paymentTermDays: z.coerce.number().int().min(0).max(365),
   note: z.string().max(1000).optional(),

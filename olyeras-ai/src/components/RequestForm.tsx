@@ -10,12 +10,17 @@ export function RequestForm({ categories, loggedIn }: { categories: Cat[]; logge
   const [raw, setRaw] = useState("");
   const [ai, setAi] = useState<ParsedRequest | null>(null);
   const [analyzing, startAnalyze] = useTransition();
+  const today = new Date().toISOString().slice(0, 10);
+  const [startDate, setStartDate] = useState(today);
   const [f, setF] = useState({ type: "kiralama", categoryId: "", locationText: "", durationDays: "", volumeM3: "", withOperator: true });
 
   function analyze() {
     startAnalyze(async () => {
       const r = await analyzeAction(raw);
       setAi(r);
+      // Göreli tarih ipucu (bugün/yarın/haftaya) tarihe çevrilir; diğerleri kullanıcıya bırakılır
+      const rel: Record<string, number> = { "bugün": 0, "bugun": 0, "yarın": 1, "yarin": 1, "haftaya": 7 };
+      if (r.startHint && r.startHint in rel) setStartDate(new Date(Date.now() + rel[r.startHint] * 86400000).toISOString().slice(0, 10));
       setF((p) => ({
         ...p,
         type: r.type ?? p.type,
@@ -27,8 +32,6 @@ export function RequestForm({ categories, loggedIn }: { categories: Cat[]; logge
       }));
     });
   }
-  const today = new Date().toISOString().slice(0, 10);
-
   return (
     <div className="card space-y-5">
       <div>
@@ -75,7 +78,7 @@ export function RequestForm({ categories, loggedIn }: { categories: Cat[]; logge
         </div>
         <div>
           <label htmlFor="startDate" className="label">Başlangıç *</label>
-          <input id="startDate" name="startDate" type="date" min={today} className="input" required defaultValue={today} />
+          <input id="startDate" name="startDate" type="date" min={today} className="input" required value={startDate} onChange={(e) => setStartDate(e.target.value)} />
         </div>
         {f.type === "hafriyat" ? (
           <div>
